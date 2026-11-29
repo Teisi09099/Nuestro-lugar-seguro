@@ -338,7 +338,9 @@
         #hueSlider { width:190px; height:18px; appearance:none; border-radius:999px; background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); cursor:pointer; }
         #hueSlider::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid #333; box-shadow:0 1px 4px #0008; }
         #hueSlider::-moz-range-thumb { width:15px; height:15px; border-radius:50%; background:#fff; border:2px solid #333; box-shadow:0 1px 4px #0008; }
-        #drawTool { min-width:145px; padding:7px 12px; }
+        #drawTool { min-width:145px; padding:7px 12px; color:#fff; background:rgba(28, 24, 38, .94); color-scheme:dark; }
+        /* Evita que las opciones del selector se vean blancas sobre fondo blanco */
+        #drawTool option { color:#fff; background:#292333; }
         .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); cursor: pointer; transition: transform 0.2s; }
         .swatch:hover { transform: scale(1.15); }
         .swatch.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.8); }
@@ -593,6 +595,9 @@
 
         footer { position: relative; z-index: 10; text-align: center; padding: 40px 20px 50px; color: var(--text-muted); font-family: 'Caveat', cursive; font-size: 1.6rem; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
         footer span { color: var(--rose); display: inline-block; animation: heartbeat 1.6s ease-in-out infinite; }
+        .creator-credit { margin: 30px auto 0; padding: 28px 18px 42px; max-width: 900px; font-family: 'Caveat', cursive; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.5; color: var(--text-muted); text-align: center; }
+        .creator-credit strong { color: #fbcfe8; font-weight: 700; }
+        .creator-credit span { color: var(--rose); margin: 0 8px; }
 
         /* Entradas suaves de títulos y bloques */
         .sec.in-view .sec-head, .sec.in-view .counter-wrap, .sec.in-view .env-tip, .sec.in-view .pz-panel, .sec.in-view .draw-panel { animation: fadeUp 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -701,6 +706,23 @@
             .hero h1 .ch { opacity: 1; transform: none; }
             .tl-line { transform: translateX(-50%) scaleY(1); }
         }
+
+        /* Juegos para dos, sincronizados con la sala Firebase */
+        .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:22px}
+        .game-card{padding:22px;border:1px solid var(--glass-border);border-radius:22px;background:var(--glass);box-shadow:var(--shadow)}
+        .game-card h3{margin:0 0 8px;color:var(--text)}.game-card p{color:var(--text-muted)}
+        .game-role{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.game-role button,.game-actions button{border:1px solid var(--glass-border);border-radius:12px;padding:9px 13px;background:var(--surface);color:var(--text);cursor:pointer}
+        .game-role button.selected{background:var(--rose);color:white;border-color:var(--rose)}
+        .game-status{font-size:.92rem;color:var(--text-muted);min-height:24px;margin:10px 0}
+        .hang-word{font-size:clamp(1.5rem,5vw,2.2rem);letter-spacing:.22em;text-align:center;padding:18px 8px;color:var(--text);overflow-wrap:anywhere}
+        .hang-letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+        .hang-letters button{padding:9px 2px;border:1px solid var(--glass-border);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer}
+        .hang-letters button:disabled{opacity:.35;cursor:default}
+        .game-input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:var(--surface);color:var(--text);margin:8px 0}
+        .tic-board{display:grid;grid-template-columns:repeat(3,minmax(65px,90px));gap:8px;justify-content:center;margin:18px auto}
+        .tic-cell{aspect-ratio:1;border:1px solid var(--glass-border);border-radius:14px;background:var(--surface);color:var(--rose);font-size:2.3rem;font-weight:700;cursor:pointer}
+        .game-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+
     </style>
 </head>
 <body>
@@ -763,6 +785,7 @@
             <a href="#draw" data-sec="draw">Dibujar</a>
             <a href="#galeria" data-sec="galeria">Dibujos</a>
             <a href="#puzzle" data-sec="puzzle">Rompecabezas</a>
+            <a href="#juegos" data-sec="juegos">Juegos</a>
         </nav>
 
         <div class="nav-actions">
@@ -968,8 +991,13 @@
                                 <input class="field" id="ytUrl" placeholder="Pega un link de YouTube…" autocomplete="off">
                                 <button class="btn btn-primary btn-small" id="ytLoad">Poner</button>
                             </div>
+                            <div class="yt-bar" style="margin-top:8px;flex-wrap:wrap">
+                                <button class="btn btn-primary btn-small" id="ytEnableSound" type="button">🔊 Activar sonido aquí</button>
+                                <button class="btn btn-secondary btn-small" id="ytRequestSound" type="button">Pedirle a mi pareja que active el sonido</button>
+                                <span id="ytSoundHint" class="sala-note" aria-live="polite">Cada dispositivo debe permitir el sonido con un toque propio.</span>
+                            </div>
                             <div class="yt-frame"><div id="ytPlayer"></div></div>
-                            <p class="sala-note">Lo que uno ponga, pause o adelante se mueve igual en el otro dispositivo. Funciona también con música de YouTube.</p>
+                            <p class="sala-note">Cuando uno pone un video, aparece también en el reproductor del otro dispositivo y se sincroniza la posición. Para escuchar con sonido, el otro dispositivo quizá tenga que tocar Reproducir una vez: el navegador puede bloquear el inicio automático.</p>
                         </div>
                         <div class="glass sala-card anim" data-room-panel="media">
                             <h3>Playlist de Spotify</h3>
@@ -982,9 +1010,10 @@
                         </div>
                         <div class="glass sala-card anim" data-room-panel="call">
                             <h3>Llamada</h3>
-                            <div class="call-bar">
-                                <button class="btn btn-primary btn-small" id="callVideo">📹 Videollamada</button>
-                                <button class="btn btn-secondary btn-small" id="callVoice">🎙 Solo voz</button>
+                            <div class="call-bar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                                <a class="btn btn-primary" id="jitsiLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">💗 Iniciar llamada (recomendada)</a>
+                                <button class="btn btn-secondary btn-small" id="callVideo" type="button">📹 Videollamada integrada</button>
+                                <button class="btn btn-secondary btn-small" id="callVoice" type="button">🎙 Voz integrada</button>
                             </div>
                             <div id="callPanel" hidden>
                                 <div class="call-videos"><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay playsinline muted></video></div>
@@ -995,7 +1024,7 @@
                                     <button class="btn btn-danger btn-small" id="callHang">Colgar</button>
                                 </div>
                             </div>
-                            <p class="sala-note">La llamada va directo entre los dos aparatos. Si no conecta (a veces pasa con datos del celular), usen la <a href="#" id="jitsiLink" target="_blank" rel="noopener">llamada alterna</a>: quien la abra primero debe iniciar sesión con Google.</p>
+                            <p class="sala-note">La llamada alterna ahora es la principal porque suele ser más sencilla y estable. Los dos deben abrir el mismo enlace para entrar a la misma sala. Si quieren, también pueden probar las llamadas integradas como opción secundaria; esas usan el micrófono y la cámara de este sitio.</p>
                         </div>
                     </div>
                     <div class="glass chat-card anim" data-room-panel="chat">
@@ -1036,6 +1065,38 @@
                 </div>
             </div>
         </section>
+
+        <!-- Juegos en línea para los dos -->
+        <section class="sec" id="juegos">
+            <div class="wrap" style="max-width:1050px">
+                <div class="sec-head anim"><h2>Juegos para dos ❤️</h2><p>Elijan su jugador y jueguen juntos. Los movimientos se comparten por Firebase en esta misma sala.</p></div>
+                <div class="games-grid">
+                    <article class="game-card anim" id="hangCard">
+                        <h3>🔤 Ahorcado</h3><p>Jugador 1 escribe una palabra secreta y Jugador 2 intenta descubrirla letra por letra.</p>
+                        <div class="game-role" aria-label="Elegir jugador para ahorcado"><button type="button" data-game-role="hang" data-role="1">Soy Jugador 1</button><button type="button" data-game-role="hang" data-role="2">Soy Jugador 2</button></div>
+                        <div class="game-status" id="hangStatus">Elijan su jugador para comenzar.</div>
+                        <div id="hangSetup" hidden><input class="game-input" id="hangSecret" maxlength="18" placeholder="Escribe una palabra sin espacios"><button class="btn btn-primary btn-small" id="hangStart">Crear partida</button></div>
+                        <div class="hang-word" id="hangWord">_ _ _ _ _</div><div class="game-status" id="hangTries">Intentos: 6</div>
+                        <div class="hang-letters" id="hangLetters"></div>
+                        <div class="game-actions"><button type="button" id="hangReset">Nueva partida</button></div>
+                    </article>
+                    <article class="game-card anim" id="ticCard">
+                        <h3>⭕ Gato (tres en raya)</h3><p>Elijan quién será ❌ y quién será ⭕. Gana quien consiga tres en línea.</p>
+                        <div class="game-role" aria-label="Elegir ficha"><button type="button" data-game-role="tic" data-role="X">Soy ❌</button><button type="button" data-game-role="tic" data-role="O">Soy ⭕</button></div>
+                        <div class="game-status" id="ticStatus">Elijan su ficha para jugar.</div>
+                        <div class="tic-board" id="ticBoard" aria-label="Tablero de gato"></div>
+                        <div class="game-actions"><button type="button" id="ticReset">Reiniciar gato</button></div>
+                    </article>
+                </div>
+                <p class="game-status" style="text-align:center;margin-top:18px">Para jugar en línea, ambos deben entrar a la misma página publicada en HTTPS y a la misma sala de Firebase.</p>
+            </div>
+        </section>
+
+        <footer class="creator-credit" aria-label="Créditos de la página">
+            Esta página fue creada con amor por <strong>TEISI RUBEN RIVAS SAENZ</strong>
+            <span>♥</span>
+            Para <strong>JOSELYN DOMINGUEZ LOPEZ</strong>
+        </footer>
     </main>
 
     <div class="modal" id="cloudPanel" hidden>
@@ -1508,6 +1569,13 @@
         configured() { return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); },
         setState(s, msg) { this.state = s; this.message = msg || ''; updateCloudUI(); },
         async loadSdk() {
+            // Firebase Auth y los módulos web no deben ejecutarse desde file://.
+            // En ese caso indicamos la causa real en lugar del error genérico.
+            if (location.protocol === 'file:') {
+                const err = new Error('Esta página se abrió con doble clic (file://). Abre la versión publicada en HTTPS para conectar Firebase y sincronizar los dos dispositivos.');
+                err.code = 'app/unsupported-file-origin';
+                throw err;
+            }
             if (this.fs) { if (this.auth && !this.auth.currentUser) await this.authApi.signInAnonymously(this.auth); return; }
             const base = 'https://www.gstatic.com/firebasejs/' + FB_VERSION + '/';
             const [app, fs, storageApi, authApi] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-storage.js'), import(base + 'firebase-auth.js')]);
@@ -1576,10 +1644,17 @@
             this.fs.deleteDoc(this.fs.doc(this.db, 'rooms', this.room, name, String(id))).catch((e) => this.fail(e));
         },
         fail(err) {
-            const denied = err && err.code === 'permission-denied';
-            this.setState('error', denied
-                ? 'La nube no dejó entrar: revisa las reglas de Firestore (están en COMO_ACTIVAR_NUBE.md).'
-                : 'No se pudo conectar a la nube. Revisa el internet y los datos de Firebase.');
+            const code = err && err.code ? String(err.code) : '';
+            const denied = code === 'permission-denied' || code === 'firestore/permission-denied';
+            const unsupportedFile = code === 'app/unsupported-file-origin';
+            const unauthorized = code === 'auth/unauthorized-domain';
+            this.setState('error', unsupportedFile
+                ? 'Estás abriendo el HTML con doble clic (file://). Firebase no puede vincularlo así. Publícalo en Firebase Hosting (HTTPS) y abre ese enlace en ambos dispositivos.'
+                : unauthorized
+                    ? 'Firebase bloqueó este dominio. Agrégalo en Authentication → Settings → Authorized domains de tu proyecto.'
+                    : denied
+                        ? 'La nube no dejó entrar: revisa las reglas de Firestore y que el acceso anónimo esté habilitado.'
+                        : 'No se pudo conectar (' + (code || 'sin código') + '). Revisa internet, Authentication anónima, dominio autorizado y configuración Firebase.');
             console.warn('Nube:', err);
         }
     };
@@ -2717,8 +2792,8 @@
         const cur = sala.byId('video');
         ytPlayer = new YT.Player('ytPlayer', {
             width: '100%', height: '100%', videoId: cur && cur.videoId ? cur.videoId : undefined,
-            playerVars: { playsinline: 1, rel: 0, modestbranding: 1, enablejsapi: 1, fs: 1, origin: location.origin },
-            events: { onReady: () => { ytReady = true; ytLoadedId = cur && cur.videoId ? cur.videoId : ''; applyVideoState(true); }, onStateChange: onYtState }
+            playerVars: { playsinline: 1, rel: 0, modestbranding: 1, enablejsapi: 1, fs: 1, autoplay: 1, origin: location.origin },
+            events: { onReady: () => { ytReady = true; const frame = ytPlayer.getIframe && ytPlayer.getIframe(); if (frame) frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); ytLoadedId = cur && cur.videoId ? cur.videoId : ''; applyVideoState(true); tryResumeYTPlayback(); }, onStateChange: onYtState }
         });
     }
     function publishVideo(playing) {
@@ -2735,6 +2810,47 @@
             ytPubTimer = setTimeout(() => publishVideo(e.data === 1), 150);
         }
     }
+    // Reintenta la reproducción cuando la sala vuelve a estar activa.
+    // El navegador puede bloquear el audio automático hasta que el usuario toque la página.
+    function tryResumeYTPlayback() {
+        const cur = sala.byId('video');
+        if (!cur || !cur.playing || !ytPlayer || !ytReady || document.visibilityState === 'hidden') return;
+        try { ytPlayer.playVideo(); } catch (e) { /* el navegador puede exigir interacción */ }
+    }
+    // Un dispositivo no puede activar remotamente el audio del otro: el navegador
+    // exige un gesto real en cada dispositivo. La solicitud remota muestra un aviso
+    // y el botón local permite a la pareja habilitar sonido con su propio toque.
+    const soundEnableBtn = $('ytEnableSound');
+    const soundRequestBtn = $('ytRequestSound');
+    const soundHint = $('ytSoundHint');
+    let lastSoundRequest = 0;
+    soundEnableBtn.addEventListener('click', () => {
+        if (!ytPlayer || !ytReady) { showToast('Primero espera a que cargue el video'); return; }
+        try {
+            ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo();
+            soundHint.textContent = 'Sonido habilitado en este dispositivo.';
+            soundEnableBtn.textContent = '🔊 Sonido activado';
+            setTimeout(() => publishVideo(true), 700);
+        } catch (e) { showToast('No se pudo activar el sonido. Inténtalo otra vez.'); }
+    });
+    soundRequestBtn.addEventListener('click', async () => {
+        await sala.upsert({ id:'soundRequest', t:Date.now(), by:uid, seq:Date.now() });
+        soundHint.textContent = 'Solicitud enviada. Tu pareja verá un aviso para activar el sonido en su dispositivo.';
+        showToast('Solicitud enviada a tu pareja');
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            applyVideoState(true);
+            tryResumeYTPlayback();
+        }
+    });
+    window.addEventListener('focus', tryResumeYTPlayback);
+    window.addEventListener('pageshow', tryResumeYTPlayback);
+    // Un toque/clic real en cualquier parte de la página autoriza el intento de audio.
+    document.addEventListener('pointerdown', () => {
+        tryResumeYTPlayback();
+    }, { capture: true });
+
     function applyVideoState(force) {
         const cur = sala.byId('video');
         if (!cur || !ytReady || !cur.videoId) return;
@@ -2790,9 +2906,21 @@
         await sala.upsert({ id: 'spotify', t: 1, tipo: m[1], sid: m[2], by: uid });
     });
     sala.onChange = () => {
-        applyVideoState(false); renderSpotify();
+        // Si la pareja publica un video, este dispositivo también debe crear
+        // su reproductor. Antes solo se inicializaba al pulsar localmente «Poner».
+        const videoState = sala.byId('video');
+        if (videoState && videoState.videoId) loadYT();
+        applyVideoState(false);
+        renderSpotify();
         const viewState = sala.byId('roomView');
         if (viewState && viewState.view) applyRoomView(viewState.view);
+        const soundRequest = sala.byId('soundRequest');
+        if (soundRequest && soundRequest.by !== uid && soundRequest.seq > lastSoundRequest) {
+            lastSoundRequest = soundRequest.seq;
+            soundEnableBtn.textContent = '🔊 Tu pareja pide sonido — activar aquí';
+            soundHint.textContent = 'Tu pareja quiere que escuches el video. Pulsa «Activar sonido aquí» en este dispositivo.';
+            showToast('Tu pareja quiere activar el sonido. Pulsa el botón de sonido en tu dispositivo.');
+        }
     };
 
     /* ----- Llamadas (WebRTC; la nube sirve para ponerse de acuerdo) ----- */
@@ -2921,7 +3049,13 @@
     $('cloudBtn').addEventListener('click', openCloud);
     $('cloudClose').addEventListener('click', () => { $('cloudPanel').hidden = true; });
     $('cloudPanel').addEventListener('click', (e) => { if (e.target === $('cloudPanel')) $('cloudPanel').hidden = true; });
-    $('cloudRetry').addEventListener('click', async () => { showToast('☁ Reintentando…'); await Cloud.retry(); });
+    $('cloudRetry').addEventListener('click', async () => {
+        showToast('☁ Comprobando conexión…');
+        const result = await Cloud.retry();
+        if (!result && Cloud.state !== 'error') {
+            Cloud.setState('error', 'No hay una sala activa en este dispositivo. Vuelve a entrar con la contraseña de la sala y después reintenta.');
+        }
+    });
     $('cloudLogout').addEventListener('click', () => {
         if (!confirm('¿Cerrar sesión en este dispositivo? Vas a necesitar la contraseña para volver a entrar.')) return;
         try { localStorage.removeItem(SESSION_KEY); } catch (err) { /* nada */ }
@@ -2933,6 +3067,35 @@
         $('cloudPanel').hidden = true; $('lightbox').hidden = true;
     });
     updateCloudUI();
+
+
+    /* ===================== Juegos compartidos en Firebase ===================== */
+    const gameRoles = { hang: localStorage.getItem('na.game.hang') || '', tic: localStorage.getItem('na.game.tic') || '' };
+    let hangData = { word:'', guessed:[], misses:0, status:'waiting', by:'' };
+    let ticData = { board:Array(9).fill(''), turn:'X', winner:'', updated:0 };
+    let gameWatchReady = false;
+    const cleanWord = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'').slice(0,18);
+    function gamePut(id,data){ if(Cloud.state==='on') Cloud.put('juegos',{id, ...data, updated:Date.now()}); }
+    function gameRoleButtons(){ document.querySelectorAll('[data-game-role]').forEach(b=>b.classList.toggle('selected',gameRoles[b.dataset.gameRole]===b.dataset.role)); }
+    function renderHang(){
+        const role=gameRoles.hang; $('hangSetup').hidden=!(role==='1' && (!hangData.word || hangData.status!=='playing'));
+        $('hangStatus').textContent=!role?'Elige si eres Jugador 1 o Jugador 2.':!hangData.word?'Jugador 1 debe crear una palabra secreta.':hangData.status==='won'?'🎉 ¡La palabra fue descubierta!':hangData.status==='lost'?'💗 Se acabaron los intentos. La palabra era '+hangData.word:role==='1'?'Tu pareja está adivinando la palabra.':'¡Tu turno! Adivina una letra.';
+        $('hangWord').textContent=hangData.word?hangData.word.split('').map(ch=>hangData.guessed.includes(ch)?ch:'_').join(' '):'_ _ _ _ _';
+        $('hangTries').textContent='Intentos restantes: '+Math.max(0,6-(hangData.misses||0));
+        $('hangLetters').innerHTML='';
+        'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.disabled=!role||role!=='2'||!hangData.word||hangData.status!=='playing'||hangData.guessed.includes(ch);b.addEventListener('click',()=>hangGuess(ch));$('hangLetters').appendChild(b);});
+        gameRoleButtons();
+    }
+    function hangGuess(ch){if(gameRoles.hang!=='2'||hangData.status!=='playing'||hangData.guessed.includes(ch))return;const guessed=[...hangData.guessed,ch];const misses=hangData.misses+(hangData.word.includes(ch)?0:1);const won=hangData.word.split('').every(x=>guessed.includes(x));gamePut('ahorcado',{word:hangData.word,guessed,misses,status:won?'won':misses>=6?'lost':'playing',by:hangData.by});}
+    function renderTic(){const role=gameRoles.tic;const board=$('ticBoard');board.innerHTML='';ticData.board.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='tic-cell';b.textContent=v;b.disabled=!role||!!v||!!ticData.winner||ticData.turn!==role;b.setAttribute('aria-label','Casilla '+(i+1)+' '+(v||'vacía'));b.addEventListener('click',()=>ticMove(i));board.appendChild(b);});$('ticStatus').textContent=!role?'Elige si eres ❌ o ⭕.':ticData.winner?(ticData.winner==='draw'?'Empate. ¡Buena partida!':'¡Ganó '+ticData.winner+'!'):ticData.turn===role?'Te toca jugar ('+role+').':'Esperando el movimiento de '+ticData.turn+'.';gameRoleButtons();}
+    function ticWinner(b){for(const [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return b.every(Boolean)?'draw':'';}
+    function ticMove(i){const role=gameRoles.tic;if(!role||ticData.winner||ticData.turn!==role||ticData.board[i])return;const board=[...ticData.board];board[i]=role;const winner=ticWinner(board);gamePut('gato',{board,turn:role==='X'?'O':'X',winner,updated:Date.now()});}
+    document.querySelectorAll('[data-game-role]').forEach(b=>b.addEventListener('click',()=>{gameRoles[b.dataset.gameRole]=b.dataset.role;localStorage.setItem('na.game.'+b.dataset.gameRole,b.dataset.role);gameRoleButtons();renderHang();renderTic();}));
+    $('hangStart').addEventListener('click',()=>{if(gameRoles.hang!=='1')return;const word=cleanWord($('hangSecret').value);if(word.length<2){$('hangStatus').textContent='Escribe una palabra de al menos 2 letras.';return;}gamePut('ahorcado',{word,guessed:[],misses:0,status:'playing',by:'1'});$('hangSecret').value='';});
+    $('hangReset').addEventListener('click',()=>{if(gameRoles.hang==='1'){hangData={word:'',guessed:[],misses:0,status:'waiting',by:''};gamePut('ahorcado',hangData);renderHang();}else $('hangStatus').textContent='Solo Jugador 1 puede iniciar una nueva palabra.';});
+    $('ticReset').addEventListener('click',()=>{if(!gameRoles.tic)return;$('ticStatus').textContent='Reiniciando partida…';gamePut('gato',{board:Array(9).fill(''),turn:'X',winner:'',updated:Date.now()});});
+    Cloud.watch('juegos',items=>{const h=items.find(x=>x.id==='ahorcado');if(h){hangData={...hangData,...h};renderHang();}const t=items.find(x=>x.id==='gato');if(t){ticData={...ticData,...t};if(!Array.isArray(ticData.board)||ticData.board.length!==9)ticData.board=Array(9).fill('');renderTic();}});
+    renderHang();renderTic();
 
     // Puerta de entrada
     $('gateHint').textContent = PASSWORD_HINT;
@@ -3461,6 +3624,7 @@
         links.forEach((a) => a.classList.toggle('active', a.dataset.sec === id));
         currentSection = id;
         if (id === 'puzzle') requestAnimationFrame(puzzleEnter);
+        if (id === 'juegos') { renderHang(); renderTic(); }
         if (id === 'historia') renderTimeline(true);
         if (id === 'fotos') renderPhotos(true);
         if (id === 'suenos') renderDreams(true);
