@@ -595,9 +595,10 @@
 
         footer { position: relative; z-index: 10; text-align: center; padding: 40px 20px 50px; color: var(--text-muted); font-family: 'Caveat', cursive; font-size: 1.6rem; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
         footer span { color: var(--rose); display: inline-block; animation: heartbeat 1.6s ease-in-out infinite; }
-        .creator-credit { margin: 30px auto 0; padding: 28px 18px 42px; max-width: 900px; font-family: 'Caveat', cursive; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.5; color: var(--text-muted); text-align: center; }
-        .creator-credit strong { color: #fbcfe8; font-weight: 700; }
-        .creator-credit span { color: var(--rose); margin: 0 8px; }
+        .creator-credit { margin: 0 auto; padding: clamp(28px, 6vw, 56px) 22px; max-width: 900px; font-family: 'Caveat', cursive; font-size: clamp(1.5rem, 3.5vw, 2.4rem); line-height: 1.5; color: var(--text-muted); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .creator-credit p { margin: 0; }
+        .creator-credit strong { color: #fbcfe8; font-weight: 700; display: block; }
+        .creator-credit span { color: var(--rose); margin: 4px 0; font-size: 2rem; }
 
         /* Entradas suaves de títulos y bloques */
         .sec.in-view .sec-head, .sec.in-view .counter-wrap, .sec.in-view .env-tip, .sec.in-view .pz-panel, .sec.in-view .draw-panel { animation: fadeUp 0.9s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -786,6 +787,7 @@
             <a href="#galeria" data-sec="galeria">Dibujos</a>
             <a href="#puzzle" data-sec="puzzle">Rompecabezas</a>
             <a href="#juegos" data-sec="juegos">Juegos</a>
+            <a href="#creditos" data-sec="creditos">Créditos</a>
         </nav>
 
         <div class="nav-actions">
@@ -1092,11 +1094,22 @@
             </div>
         </section>
 
-        <footer class="creator-credit" aria-label="Créditos de la página">
-            Esta página fue creada con amor por <strong>TEISI RUBEN RIVAS SAENZ</strong>
-            <span>♥</span>
-            Para <strong>JOSELYN DOMINGUEZ LOPEZ</strong>
-        </footer>
+        <!-- Créditos en su propio apartado; no aparecen sobre el encabezado de otras secciones -->
+        <section class="sec" id="creditos">
+            <div class="wrap" style="max-width:900px">
+                <div class="sec-head anim">
+                    <h2>Créditos ❤️</h2>
+                    <p>Un pequeño detalle para recordar quién creó esta página.</p>
+                </div>
+                <div class="glass creator-credit" aria-label="Créditos de la página">
+                    <p>Esta página fue creada con amor por</p>
+                    <strong>TEISI RUBEN RIVAS SAENZ</strong>
+                    <span aria-hidden="true">♥</span>
+                    <p>Para</p>
+                    <strong>JOSELYN DOMINGUEZ LOPEZ</strong>
+                </div>
+            </div>
+        </section>
     </main>
 
     <div class="modal" id="cloudPanel" hidden>
