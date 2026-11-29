@@ -334,6 +334,11 @@
         .draw-panel { padding: 22px; }
         .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 16px; }
         .tool-group { display: flex; align-items: center; gap: 8px; }
+        .draw-color-tools label, .tools label { font-size:.88rem; color:var(--text-muted); }
+        #hueSlider { width:190px; height:18px; appearance:none; border-radius:999px; background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); cursor:pointer; }
+        #hueSlider::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid #333; box-shadow:0 1px 4px #0008; }
+        #hueSlider::-moz-range-thumb { width:15px; height:15px; border-radius:50%; background:#fff; border:2px solid #333; box-shadow:0 1px 4px #0008; }
+        #drawTool { min-width:145px; padding:7px 12px; }
         .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); cursor: pointer; transition: transform 0.2s; }
         .swatch:hover { transform: scale(1.15); }
         .swatch.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.8); }
@@ -421,6 +426,20 @@
         #galeria.in-view .art.still { animation: none; }
         .save-badge { position: fixed; right: 18px; bottom: 18px; z-index: 70; background: rgba(28,18,48,.92); border: 1px solid rgba(251,207,232,.5); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; opacity: 0; transform: translateY(10px); transition: all 0.35s; pointer-events: none; }
         .save-badge.show { opacity: 1; transform: none; }
+        .local-save-indicator { position:fixed; left:16px; bottom:16px; z-index:75; display:flex; align-items:center; gap:9px; padding:9px 13px; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(18,12,30,.78); color:#fff; font-size:.78rem; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); opacity:.78; transition:opacity .2s, transform .2s; pointer-events:none; }
+        .local-save-indicator.saving { opacity:1; }
+        .save-spinner { width:13px; height:13px; border:2px solid rgba(255,255,255,.28); border-top-color:#f9a8d4; border-radius:50%; display:inline-block; }
+        .local-save-indicator.saving .save-spinner { animation:saveSpin .7s linear infinite; }
+        @keyframes saveSpin { to { transform:rotate(360deg); } }
+        .letter-notice { position:fixed; right:18px; top:100px; z-index:95; width:min(340px,calc(100vw - 36px)); padding:14px 16px; border:1px solid rgba(251,207,232,.55); border-radius:18px; background:rgba(35,19,43,.94); color:#fff; box-shadow:0 18px 50px rgba(0,0,0,.4); backdrop-filter:blur(16px); animation:envelopeIn .55s both; }
+        .letter-notice[hidden] { display:none; }
+        .letter-notice p { margin:5px 0 10px; color:#fce7f3; font-size:.88rem; line-height:1.4; }
+        .letter-notice-actions { display:flex; gap:8px; }
+        .letter-notice-actions button { border-radius:999px; padding:7px 12px; border:1px solid rgba(255,255,255,.3); color:white; background:rgba(255,255,255,.1); cursor:pointer; }
+        .letter-pop-card { width:min(460px,100%); padding:26px; border-radius:24px; background:linear-gradient(145deg,#fff7ed,#fce7f3); color:#831843; box-shadow:0 25px 70px rgba(0,0,0,.45); animation:paperUnroll .6s both; }
+        .letter-pop-card h3 { font-family:'Cormorant Garamond',serif; font-size:2rem; margin-bottom:10px; }
+        .letter-pop-card p { color:#831843; white-space:pre-wrap; line-height:1.65; }
+        @media (max-width:640px) { .local-save-indicator { left:10px; bottom:10px; } .letter-notice { top:82px; right:10px; width:calc(100vw - 20px); } }
 
         /* ---------- Nube, ventanas ---------- */
         .cloud-btn { position: relative; }
@@ -519,7 +538,13 @@
 
         /* ---------- Sala ---------- */
         .sala-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        @media (min-width: 960px) { .sala-grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; } }
+        .room-view-switch { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:0 auto 20px; }
+        .room-view-switch .tool-btn.active { background:rgba(244,114,182,.38); border-color:var(--rose); box-shadow:0 0 0 2px rgba(244,114,182,.16); }
+        .sala-grid[data-room-view="media"] [data-room-panel]:not([data-room-panel="media"]),
+        .sala-grid[data-room-view="chat"] [data-room-panel]:not([data-room-panel="chat"]),
+        .sala-grid[data-room-view="call"] [data-room-panel]:not([data-room-panel="call"]) { display:none !important; }
+        .sala-grid[data-room-view="chat"] .sala-left { display:none; }
+        @media (min-width: 960px) { .sala-grid { grid-template-columns: 1fr; align-items: start; } }
         .sala-left { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
         .sala-card { padding: 20px; }
         .sala-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
@@ -647,14 +672,16 @@
             header { padding: 8px 10px 8px 20px; top: 14px; width: calc(100% - 28px); }
             .menu-btn { display: flex; }
             nav.main-nav {
-                position: absolute; top: calc(100% + 10px); left: 0; right: 0;
-                flex-direction: column; align-items: stretch; padding: 10px;
-                background: rgba(18, 12, 30, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-                border: 1px solid var(--glass-border); border-radius: 22px;
-                opacity: 0; pointer-events: none; transform: translateY(-10px); transition: all 0.3s ease;
+                position:absolute; top:calc(100% + 8px); left:0; right:0;
+                flex-direction:row; align-items:center; gap:5px; padding:9px 11px;
+                overflow-x:auto; overflow-y:hidden; white-space:nowrap; scrollbar-width:none;
+                background:rgba(20,14,32,.58); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+                border:1px solid rgba(255,255,255,.22); border-radius:22px;
+                opacity:0; pointer-events:none; transform:translateY(-8px); transition:all .25s ease;
             }
-            nav.main-nav.open { opacity: 1; pointer-events: auto; transform: none; }
-            nav.main-nav a { padding: 12px 16px; text-align: center; }
+            nav.main-nav::-webkit-scrollbar { display:none; }
+            nav.main-nav.open { opacity:1; pointer-events:auto; transform:none; }
+            nav.main-nav a { flex:0 0 auto; padding:10px 13px; text-align:center; }
         }
 
         @media (max-width: 640px) {
@@ -702,6 +729,19 @@
     </div>
     <div id="saveBadge" class="save-badge" role="status" aria-live="polite">Guardado ✓</div>
     <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+    <div id="localSaveIndicator" class="local-save-indicator" role="status" aria-live="polite"><span class="save-spinner"></span><span id="localSaveText">Guardado localmente</span></div>
+    <div id="letterNotice" class="letter-notice" hidden role="status" aria-live="polite">
+        <strong>💌 Te llegó una carta</strong><p id="letterNoticePreview">Tu persona especial te escribió algo.</p>
+        <div class="letter-notice-actions"><button type="button" id="openLetterNotice">Abrir carta</button><button type="button" id="closeLetterNotice">Después</button></div>
+    </div>
+    <div class="modal" id="letterReceivedModal" hidden>
+        <div class="letter-pop-card">
+            <div style="font-size:2rem;text-align:center;margin-bottom:8px">💌</div>
+            <h3 id="receivedLetterTitle">Una carta para ti</h3>
+            <p id="receivedLetterText"></p>
+            <div class="letter-notice-actions" style="justify-content:center;margin-top:18px"><button type="button" id="goToReceivedLetter">Ver en Cartas</button><button type="button" id="closeReceivedLetter">Cerrar</button></div>
+        </div>
+    </div>
 
     <header>
         <a href="#inicio" class="brand" onclick="spawnBurst()">
@@ -853,7 +893,9 @@
                 <div class="glass draw-panel anim">
                     <div class="tools">
                         <div class="tool-group" id="swatches" role="group" aria-label="Colores"></div>
-                        <div class="tool-group"><input type="color" id="customColor" value="#be185d" aria-label="Color personalizado"></div>
+                        <div class="tool-group draw-color-tools"><label for="hueSlider">Color libre</label><input type="range" id="hueSlider" min="0" max="360" value="330" aria-label="Barra de colores"></div>
+                        <div class="tool-group"><input type="color" id="customColor" value="#be185d" aria-label="Elegir cualquier color"></div>
+                        <div class="tool-group"><label for="drawTool">Herramienta</label><select id="drawTool" class="tool-btn" aria-label="Herramienta de dibujo"><option value="free">Lápiz</option><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="circle">Círculo</option><option value="triangle">Triángulo</option><option value="arrow">Flecha</option><option value="heart">Corazón</option></select></div>
                         <div class="tool-group"><label for="brushSize" style="font-size:.88rem;color:var(--text-muted)">Grosor</label><input type="range" id="brushSize" min="2" max="40" value="6"></div>
                         <div class="tool-group">
                             <button class="tool-btn" id="eraserBtn" aria-pressed="false">Borrador</button>
@@ -913,9 +955,14 @@
         <section class="sec" id="sala">
             <div class="wrap" style="max-width:1150px">
                 <div class="sec-head anim"><h2>Nuestra sala</h2><p>Chat, notas de voz, llamada, YouTube y música, solo para los dos.</p></div>
-                <div class="sala-grid">
+                <div class="room-view-switch anim" role="group" aria-label="Elegir apartado de la sala">
+                    <button class="tool-btn active" type="button" data-room-view="media">YouTube y música</button>
+                    <button class="tool-btn" type="button" data-room-view="chat">Chat</button>
+                    <button class="tool-btn" type="button" data-room-view="call">Llamada</button>
+                </div>
+                <div class="sala-grid" id="salaGrid">
                     <div class="sala-left">
-                        <div class="glass sala-card anim">
+                        <div class="glass sala-card anim" data-room-panel="media">
                             <h3>Ver y escuchar juntos</h3>
                             <div class="yt-bar">
                                 <input class="field" id="ytUrl" placeholder="Pega un link de YouTube…" autocomplete="off">
@@ -924,7 +971,7 @@
                             <div class="yt-frame"><div id="ytPlayer"></div></div>
                             <p class="sala-note">Lo que uno ponga, pause o adelante se mueve igual en el otro dispositivo. Funciona también con música de YouTube.</p>
                         </div>
-                        <div class="glass sala-card anim">
+                        <div class="glass sala-card anim" data-room-panel="media">
                             <h3>Playlist de Spotify</h3>
                             <div class="yt-bar">
                                 <input class="field" id="spUrl" placeholder="Pega el link de una playlist, álbum o canción…" autocomplete="off">
@@ -933,7 +980,7 @@
                             <div class="spotify-box" id="spotifyBox"></div>
                             <p class="sala-note">Los dos ven la misma playlist, pero cada quien la escucha en su propio reproductor (no va sincronizada). Amazon Music no permite reproductores en páginas: ábranlo en su app y háblense por la llamada.</p>
                         </div>
-                        <div class="glass sala-card anim">
+                        <div class="glass sala-card anim" data-room-panel="call">
                             <h3>Llamada</h3>
                             <div class="call-bar">
                                 <button class="btn btn-primary btn-small" id="callVideo">📹 Videollamada</button>
@@ -951,7 +998,7 @@
                             <p class="sala-note">La llamada va directo entre los dos aparatos. Si no conecta (a veces pasa con datos del celular), usen la <a href="#" id="jitsiLink" target="_blank" rel="noopener">llamada alterna</a>: quien la abra primero debe iniciar sesión con Google.</p>
                         </div>
                     </div>
-                    <div class="glass chat-card anim">
+                    <div class="glass chat-card anim" data-room-panel="chat">
                         <div class="chat-head"><span>💬 Chat</span><button class="tool-btn" id="chatName">👤 Mi nombre</button></div>
                         <div class="chat-list" id="chatList"></div>
                         <div class="rec-info" id="recInfo"><span id="recTime">● 0:00</span><button class="tool-btn" id="recCancel">Cancelar</button></div>
@@ -1053,8 +1100,8 @@
        ========================================================= */
     // Contraseña de entrada. Solo se guarda su "huella" (no la contraseña).
     // Para cambiarla, pídeme la nueva y te doy la línea lista para pegar.
-    const PASSWORD_VERIF = "dbad43b9ba97bcefb9d5e83bed108e36f3a086aa540ce0382b81a6700675d319";
-    const PASSWORD_HINT = "Lo que se ve en nuestro bosque…";
+    const PASSWORD_VERIF = "39f4876aaa7999ae5f7bbdd000e5ce9321095ec57681b618b61f8445c1f8ba45";
+    const PASSWORD_HINT = "Una clave solo para nosotros.";
 
     const FIREBASE_CONFIG = {
         apiKey: "AIzaSyCiXUAPaDh84e37I9PgfE6HmIJ83-UTsCU",
@@ -1457,15 +1504,19 @@
     function loadSession() { const s = loadJSON(SESSION_KEY); return (s && s.v === PASSWORD_VERIF && s.room) ? s : null; }
 
     const Cloud = {
-        state: 'off', message: '', fs: null, db: null, room: null, unsubs: [], watchers: [],
+        state: 'off', message: '', fs: null, storageApi: null, storage: null, authApi: null, auth: null, db: null, room: null, unsubs: [], watchers: [],
         configured() { return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); },
         setState(s, msg) { this.state = s; this.message = msg || ''; updateCloudUI(); },
         async loadSdk() {
-            if (this.fs) return;
+            if (this.fs) { if (this.auth && !this.auth.currentUser) await this.authApi.signInAnonymously(this.auth); return; }
             const base = 'https://www.gstatic.com/firebasejs/' + FB_VERSION + '/';
-            const [app, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js')]);
-            this.fs = fs;
-            this.db = fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
+            const [app, fs, storageApi, authApi] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-storage.js'), import(base + 'firebase-auth.js')]);
+            this.fs = fs; this.storageApi = storageApi; this.authApi = authApi;
+            const firebaseApp = app.initializeApp(FIREBASE_CONFIG);
+            this.db = fs.getFirestore(firebaseApp);
+            this.storage = storageApi.getStorage(firebaseApp);
+            this.auth = authApi.getAuth(firebaseApp);
+            await authApi.signInAnonymously(this.auth);
         },
         async connectRoom(room) {
             if (!this.configured()) { this.setState('nocfg'); return false; }
@@ -1497,9 +1548,28 @@
         watch(name, cb) { const w = { name, cb }; this.watchers.push(w); if (this.db && this.room) this.sub(w); },
         retry() { const room = this.room || (loadSession() || {}).room; return room ? this.connectRoom(room) : false; },
         disconnect() { this.unsubs.forEach((u) => u()); this.unsubs = []; this.room = null; this.setState('off'); },
-        put(name, item) {
-            if (!this.db || !this.room) return;
-            this.fs.setDoc(this.fs.doc(this.db, 'rooms', this.room, name, String(item.id)), item).catch((e) => this.fail(e));
+        async put(name, item) {
+            if (!this.db || !this.room) return false;
+            try {
+                const remote = Object.assign({}, item);
+                // Las fotos, dibujos y notas de voz van a Firebase Storage; Firestore conserva solo sus enlaces.
+                for (const field of ['img','audio']) {
+                    const value = remote[field];
+                    if (typeof value === 'string' && value.startsWith('data:') && value.length > 850000) {
+                        const path = 'rooms/' + this.room + '/' + name + '/' + String(item.id) + '/' + field;
+                        const fileRef = this.storageApi.ref(this.storage, path);
+                        await this.storageApi.uploadString(fileRef, value, 'data_url');
+                        const url = await this.storageApi.getDownloadURL(fileRef);
+                        remote[field] = url;
+                        item[field] = url;
+                    }
+                }
+                await this.fs.setDoc(this.fs.doc(this.db, 'rooms', this.room, name, String(item.id)), remote);
+                const collection = ALL_COLLS.find(c => c.name === name);
+                if (collection && collection.big && (remote.img || remote.audio)) await idbRun(name, store => store.put(item));
+                else if (collection && !collection.big) { try { localStorage.setItem('nuestroAmor.' + name + '.v2', JSON.stringify(collection.items)); } catch (e) {} }
+                return true;
+            } catch (e) { this.fail(e); return false; }
         },
         del(name, id) {
             if (!this.db || !this.room) return;
@@ -1518,10 +1588,10 @@
         const st = Cloud.state;
         $('cloudDot').className = 'cloud-dot ' + (st === 'on' ? 'on' : st === 'connecting' ? 'connecting' : st === 'error' ? 'error' : '');
         const texts = {
-            off: 'Sin conectar: todo se guarda solo en este dispositivo.',
+            off: 'Sin conectar: se guarda localmente; la sincronización entre dispositivos espera a Firebase.',
             nocfg: 'La nube todavía no está configurada.',
             connecting: 'Conectando…',
-            on: 'Conectado ☁ Lo que hagan se verá en todos sus dispositivos.',
+            on: 'Conectado ☁ Texto, cambios, fotos, dibujos y cartas se sincronizan entre dispositivos.',
             error: Cloud.message
         };
         $('cloudStatus').textContent = texts[st] || '';
@@ -1821,11 +1891,13 @@
 
     /* ===================== Cartas (editables, con candado) ===================== */
     const cartas = makeColl('cartas', {
-        migrate: () => { const o = loadJSON('nuestroAmor.cartas.v1'); return (Array.isArray(o) && o.length) ? o.map((c, i) => ({ id: 'old-c' + i, t: i, titulo: c.titulo, texto: c.texto, lock: null })) : null; },
-        seed: () => CONFIG.cartas.map((c, i) => ({ id: 'seed-c' + i, t: i, titulo: c.titulo, texto: c.texto, lock: null }))
+        migrate: () => []
     });
     const ABIERTAS_KEY = 'nuestroAmor.abiertas.v1';
     const abiertas = new Set(loadJSON(ABIERTAS_KEY) || []);
+    // Elimina únicamente las cartas de ejemplo que la versión anterior insertaba automáticamente.
+    cartas.items = cartas.items.filter(c => !String(c.id || '').startsWith('seed-c') && !String(c.id || '').startsWith('old-c'));
+    try { localStorage.setItem('nuestroAmor.cartas.v2', JSON.stringify(cartas.items)); } catch (e) { /* almacenamiento local opcional */ }
     let letterIndex = 0, typeTimer = null, typeDelay = null, editingLetter = false;
 
     function lockState(c) {
@@ -1896,7 +1968,17 @@
         clearInterval(typeTimer); clearTimeout(typeDelay);
         sheet.textContent = '';
         $('editLetter').textContent = editingLetter ? '✓ Listo' : '✎ Editar';
-        if (!c) return;
+        if (!c) {
+            const empty = document.createElement('span');
+            empty.className = 'sheet-body';
+            empty.textContent = 'Todavía no hay cartas. Pulsa “+ Nueva” para escribir la primera.';
+            sheet.appendChild(empty);
+            $('prevLetter').disabled = true; $('nextLetter').disabled = true;
+            $('editLetter').disabled = true; $('delLetter').disabled = true;
+            return;
+        }
+        $('prevLetter').disabled = cartas.items.length < 2; $('nextLetter').disabled = cartas.items.length < 2;
+        $('editLetter').disabled = false; $('delLetter').disabled = false;
         const title = document.createElement('span');
         title.className = 'sheet-title';
         title.textContent = c.titulo;
@@ -1940,7 +2022,14 @@
         if (open) typeLetter(); else { clearInterval(typeTimer); clearTimeout(typeDelay); }
     }
 
+    let checkIncomingLetters = () => {};
     cartas.onChange = () => {
+        const examples = cartas.items.filter(c => String(c.id || '').startsWith('seed-c') || String(c.id || '').startsWith('old-c'));
+        if (examples.length) {
+            cartas.items = cartas.items.filter(c => !String(c.id || '').startsWith('seed-c') && !String(c.id || '').startsWith('old-c'));
+            try { localStorage.setItem('nuestroAmor.cartas.v2', JSON.stringify(cartas.items)); } catch (e) { /* almacenamiento local opcional */ }
+            examples.forEach(c => Cloud.del('cartas', c.id));
+        }
         if (letterIndex >= cartas.items.length) letterIndex = Math.max(0, cartas.items.length - 1);
         if ($('stage').classList.contains('open')) typeLetter(false);   // si llega un cambio, se muestra sin volver a escribirse
     };
@@ -1957,8 +2046,10 @@
         if (editingLetter) focusEnd($('sheet').querySelector('.sheet-body'));
     });
     $('newLetter').addEventListener('click', async () => {
+        $('prevLetter').disabled = false; $('nextLetter').disabled = false;
+        $('editLetter').disabled = false; $('delLetter').disabled = false;
         const now = Date.now();
-        await cartas.upsert({ id: 'c' + now, t: now, titulo: 'Para ti,', texto: '', lock: null });
+        await cartas.upsert({ id: 'c' + now, t: now, titulo: 'Para ti,', texto: '', lock: null, uid, autor: yo || 'Tu persona especial' });
         letterIndex = cartas.items.length - 1;
         editingLetter = true;
         typeLetter();
@@ -1967,7 +2058,6 @@
     $('delLetter').addEventListener('click', async () => {
         const c = cartas.items[letterIndex];
         if (!c) return;
-        if (cartas.items.length <= 1) { showToast('Debe quedar al menos una carta'); return; }
         if (!confirm('¿Borrar esta carta?')) return;
         await cartas.remove(c.id);
         letterIndex = Math.min(letterIndex, cartas.items.length - 1);
@@ -2007,6 +2097,17 @@
         $('eraserBtn').classList.remove('active');
         document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
     });
+    $('hueSlider').addEventListener('input', (e) => {
+        color = 'hsl(' + Number(e.target.value) + ',100%,50%)';
+        $('customColor').value = hslToHex(Number(e.target.value),100,50);
+        erasing = false; $('eraserBtn').classList.remove('active');
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+    });
+    function hslToHex(h,s,l) {
+        s/=100; l/=100; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l);
+        const f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))).toString(16).padStart(2,'0');
+        return '#' + f(0)+f(8)+f(4);
+    }
 
     $('eraserBtn').addEventListener('click', () => {
         erasing = !erasing;
@@ -2039,30 +2140,51 @@
         pctx.lineCap = 'round'; pctx.lineJoin = 'round';
     }
 
-    pad.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        pad.setPointerCapture(e.pointerId);
-        pushUndo();
-        drawing = true; hasDrawn = true;
-        last = pos(e);
+    let shapeStart = null, shapeBase = null;
+    function drawShape(a, b) {
+        const tool = $('drawTool').value;
         strokeStyle();
+        const dx = b.x - a.x, dy = b.y - a.y;
         pctx.beginPath();
-        pctx.arc(last.x, last.y, pctx.lineWidth / 2, 0, Math.PI * 2);
-        pctx.fill();
+        if (tool === 'line') { pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); }
+        else if (tool === 'rect') { pctx.rect(a.x, a.y, dx, dy); }
+        else if (tool === 'circle') { pctx.ellipse((a.x+b.x)/2, (a.y+b.y)/2, Math.abs(dx)/2, Math.abs(dy)/2, 0, 0, Math.PI*2); }
+        else if (tool === 'triangle') { pctx.moveTo((a.x+b.x)/2, a.y); pctx.lineTo(b.x, b.y); pctx.lineTo(a.x, b.y); pctx.closePath(); }
+        else if (tool === 'arrow') {
+            const ang = Math.atan2(dy, dx), head = Math.max(12, pctx.lineWidth * 3);
+            pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y);
+            pctx.moveTo(b.x, b.y); pctx.lineTo(b.x-head*Math.cos(ang-Math.PI/6), b.y-head*Math.sin(ang-Math.PI/6));
+            pctx.moveTo(b.x, b.y); pctx.lineTo(b.x-head*Math.cos(ang+Math.PI/6), b.y-head*Math.sin(ang+Math.PI/6));
+        } else if (tool === 'heart') {
+            const w = dx, h = dy, x = a.x, y = a.y;
+            pctx.moveTo(x+w/2, y+h*.92);
+            pctx.bezierCurveTo(x-w*.25,y+h*.55,x-w*.05,y-h*.12,x+w/2,y+h*.28);
+            pctx.bezierCurveTo(x+w*1.05,y-h*.12,x+w*1.25,y+h*.55,x+w/2,y+h*.92);
+        }
+        pctx.stroke();
+    }
+    pad.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); pad.setPointerCapture(e.pointerId); pushUndo();
+        drawing = true; hasDrawn = true; last = pos(e); shapeStart = last;
+        if ($('drawTool').value !== 'free' && !erasing) shapeBase = pctx.getImageData(0,0,pad.width,pad.height);
+        else { strokeStyle(); pctx.beginPath(); pctx.arc(last.x,last.y,pctx.lineWidth/2,0,Math.PI*2); pctx.fill(); }
     });
-
     pad.addEventListener('pointermove', (e) => {
         if (!drawing) return;
-        const p = pos(e);
-        strokeStyle();
-        pctx.beginPath();
-        pctx.moveTo(last.x, last.y);
-        pctx.lineTo(p.x, p.y);
-        pctx.stroke();
-        last = p;
+        const point = pos(e);
+        if (shapeBase && $('drawTool').value !== 'free' && !erasing) {
+            pctx.putImageData(shapeBase,0,0); drawShape(shapeStart,point);
+        } else {
+            strokeStyle(); pctx.beginPath(); pctx.moveTo(last.x,last.y); pctx.lineTo(point.x,point.y); pctx.stroke();
+        }
+        last = point;
     });
-
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => pad.addEventListener(ev, () => { drawing = false; }));
+    const finishDraw = (e) => {
+        if (!drawing) return;
+        if (shapeBase && $('drawTool').value !== 'free' && !erasing) { pctx.putImageData(shapeBase,0,0); drawShape(shapeStart,pos(e)); }
+        drawing = false; shapeBase = null; shapeStart = null;
+    };
+    ['pointerup','pointercancel','pointerleave'].forEach(ev => pad.addEventListener(ev, finishDraw));
 
     /* --- Dibujos enmarcados (se comparten si la nube está conectada) --- */
     const dib = makeColl('dibujos', { big: true, desc: true, prefix: 'd' });
@@ -2400,6 +2522,47 @@
     catch (err) { uid = 'u' + Math.random().toString(36).slice(2, 10); }
     let yo = ''; try { yo = localStorage.getItem(YO_KEY) || ''; } catch (err) { /* nada */ }
 
+    // Notificación en cualquier apartado cuando llega una carta creada por el otro dispositivo.
+    let selectedIncomingLetter = null;
+    let lastLetterNotice = 0;
+    try { lastLetterNotice = Number(localStorage.getItem('nuestroAmor.lastLetterNotice.v1') || Date.now()); } catch (e) { lastLetterNotice = Date.now(); }
+    function showLetterNotice(letter) {
+        selectedIncomingLetter = letter;
+        $('letterNoticePreview').textContent = (letter.autor || 'Tu persona especial') + ': ' + (letter.texto || 'Te dejó una carta nueva.').slice(0, 110);
+        $('letterNotice').hidden = false;
+    }
+    function openReceivedLetter(letter) {
+        if (!letter) return;
+        selectedIncomingLetter = letter;
+        $('receivedLetterTitle').textContent = letter.titulo || 'Una carta para ti';
+        $('receivedLetterText').textContent = letter.texto || 'Esta carta todavía no tiene mensaje. Puedes abrirla y continuar leyéndola en el apartado Cartas.';
+        $('letterReceivedModal').hidden = false;
+    }
+    checkIncomingLetters = function () {
+        if (!uid || !cartas || !cartas.items) return;
+        const incoming = cartas.items.filter(c => c.uid && c.uid !== uid && String(c.texto || '').trim().length > 0 && Number(c.t || 0) > lastLetterNotice && !String(c.id).startsWith('seed-') && !String(c.id).startsWith('old-'));
+        if (!incoming.length) return;
+        incoming.sort((a,b) => Number(b.t || 0) - Number(a.t || 0));
+        const newest = incoming[0];
+        lastLetterNotice = Math.max(lastLetterNotice, ...incoming.map(c => Number(c.t || 0)));
+        try { localStorage.setItem('nuestroAmor.lastLetterNotice.v1', String(lastLetterNotice)); } catch (e) {}
+        showLetterNotice(newest);
+        showToast('💌 Te llegó una carta nueva');
+    };
+    $('openLetterNotice').addEventListener('click', () => { $('letterNotice').hidden = true; openReceivedLetter(selectedIncomingLetter); });
+    $('closeLetterNotice').addEventListener('click', () => { $('letterNotice').hidden = true; });
+    $('closeReceivedLetter').addEventListener('click', () => { $('letterReceivedModal').hidden = true; });
+    $('letterReceivedModal').addEventListener('click', e => { if (e.target === $('letterReceivedModal')) $('letterReceivedModal').hidden = true; });
+    $('goToReceivedLetter').addEventListener('click', () => {
+        const letter = selectedIncomingLetter;
+        $('letterReceivedModal').hidden = true;
+        if (!letter) return;
+        letterIndex = Math.max(0, cartas.items.findIndex(c => c.id === letter.id));
+        editingLetter = false;
+        showSection('cartas');
+        setEnvelope(true);
+    });
+
     function askName(force) {
         if (yo && !force) return yo;
         const n = (window.prompt('¿Cómo te llamas? Así te verá la otra persona en el chat.', yo || '') || '').trim().slice(0, 24);
@@ -2521,6 +2684,19 @@
     /* ----- YouTube sincronizado y Spotify ----- */
     const sala = makeColl('sala');
     let ytPlayer = null, ytReady = false, ytApplying = false, ytLoadedId = '', ytLastSeq = 0, ytPubTimer = null;
+    let currentRoomView = 'media';
+    function applyRoomView(view) {
+        if (!['media','chat','call'].includes(view)) view = 'media';
+        currentRoomView = view;
+        const grid = $('salaGrid'); if (grid) grid.dataset.roomView = view;
+        document.querySelectorAll('[data-room-view]').forEach(b => b.classList.toggle('active', b.dataset.roomView === view));
+    }
+    document.querySelectorAll('[data-room-view]').forEach(btn => btn.addEventListener('click', async () => {
+        const view = btn.dataset.roomView;
+        applyRoomView(view);
+        await sala.upsert({ id:'roomView', t:Date.now(), view, by:uid, seq:Date.now() });
+    }));
+    applyRoomView('media');
 
     function ytIdFrom(url) {
         const m = url.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
@@ -2541,7 +2717,7 @@
         const cur = sala.byId('video');
         ytPlayer = new YT.Player('ytPlayer', {
             width: '100%', height: '100%', videoId: cur && cur.videoId ? cur.videoId : undefined,
-            playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+            playerVars: { playsinline: 1, rel: 0, modestbranding: 1, enablejsapi: 1, fs: 1, origin: location.origin },
             events: { onReady: () => { ytReady = true; ytLoadedId = cur && cur.videoId ? cur.videoId : ''; applyVideoState(true); }, onStateChange: onYtState }
         });
     }
@@ -2562,7 +2738,7 @@
     function applyVideoState(force) {
         const cur = sala.byId('video');
         if (!cur || !ytReady || !cur.videoId) return;
-        if (!force && (cur.by === uid || cur.seq === ytLastSeq)) return;
+        if (!force && cur.seq === ytLastSeq && cur.videoId === ytLoadedId) return;
         ytLastSeq = cur.seq;
         ytApplying = true;
         let pos = cur.pos || 0;
@@ -2589,8 +2765,8 @@
         sala.upsert(st);
         if (ytPlayer && ytReady) {
             ytApplying = true; ytLoadedId = id;
-            try { ytPlayer.cueVideoById({ videoId: id, startSeconds: 0 }); } catch (e) { /* nada */ }
-            setTimeout(() => { ytApplying = false; }, 900);
+            try { ytPlayer.loadVideoById({ videoId: id, startSeconds: 0 }); } catch (e) { /* nada */ }
+            setTimeout(() => { ytApplying = false; publishVideo(true); }, 900);
         }
     });
     $('ytUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ytLoad').click(); });
@@ -2613,7 +2789,11 @@
         $('spUrl').value = '';
         await sala.upsert({ id: 'spotify', t: 1, tipo: m[1], sid: m[2], by: uid });
     });
-    sala.onChange = () => { applyVideoState(false); renderSpotify(); };
+    sala.onChange = () => {
+        applyVideoState(false); renderSpotify();
+        const viewState = sala.byId('roomView');
+        if (viewState && viewState.view) applyRoomView(viewState.view);
+    };
 
     /* ----- Llamadas (WebRTC; la nube sirve para ponerse de acuerdo) ----- */
     const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
@@ -2793,6 +2973,40 @@
         else if (!Cloud.configured()) Cloud.setState('off');
         window.__dataReady = true;
     })();
+
+    // Copia local y sincronización con Firebase cada 30 segundos.
+    let autosaveBusy = false;
+    function setLocalSaveIndicator(state, message) {
+        const el = $('localSaveIndicator'); if (!el) return;
+        el.classList.toggle('saving', state === 'saving');
+        $('localSaveText').textContent = message || (state === 'saving' ? 'Guardando localmente y en la nube…' : state === 'error' ? 'No se pudo guardar todo' : 'Guardado localmente');
+    }
+    async function autosaveEvery30Seconds() {
+        if (autosaveBusy) return;
+        autosaveBusy = true; setLocalSaveIndicator('saving');
+        let localOk = true;
+        const cloudJobs = [];
+        try {
+            for (const c of ALL_COLLS) {
+                try {
+                    if (c.big) {
+                        const ok = await idbRun(c.name, store => c.items.forEach(item => store.put(item)));
+                        if (!ok) localOk = false;
+                        // Respaldo pequeño en localStorage con metadatos; IndexedDB conserva imágenes completas.
+                        try { localStorage.setItem('nuestroAmor.' + c.name + '.v2', JSON.stringify(c.items)); } catch (e) { /* IndexedDB es el respaldo principal */ }
+                    } else {
+                        localStorage.setItem('nuestroAmor.' + c.name + '.v2', JSON.stringify(c.items));
+                    }
+                    if (Cloud.state === 'on') c.items.forEach(item => cloudJobs.push(Cloud.put(c.name, item)));
+                } catch (e) { localOk = false; console.warn('Autoguardado de ' + c.name + ':', e); }
+            }
+            if (cloudJobs.length) await Promise.allSettled(cloudJobs);
+            setLocalSaveIndicator(localOk ? 'saved' : 'error', localOk ? (Cloud.state === 'on' ? 'Guardado localmente y en Firebase' : 'Guardado localmente · nube desconectada') : 'Revisa el espacio del dispositivo');
+        } finally { autosaveBusy = false; }
+    }
+    setInterval(autosaveEvery30Seconds, 30000);
+    window.addEventListener('pagehide', () => { autosaveEvery30Seconds(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autosaveEvery30Seconds(); });
 
     /* ===================== Menú y navegación ===================== */
     $('menuBtn').addEventListener('click', () => {
@@ -3251,7 +3465,7 @@
         if (id === 'fotos') renderPhotos(true);
         if (id === 'suenos') renderDreams(true);
         if (id === 'galeria') { renderGallery(newDrawingId, true); newDrawingId = null; }
-        if (id === 'sala') { loadYT(); renderChat(true); markRead(); applyVideoState(true); renderSpotify(); }
+        if (id === 'sala') { loadYT(); renderChat(true); markRead(); applyVideoState(false); renderSpotify(); const v = sala.byId('roomView'); if (v && v.view) applyRoomView(v.view); }
         if (id === 'razones') renderReasons();
         try { history.replaceState(null, '', '#' + id); } catch (err) { /* abierto como archivo local */ }
     }
