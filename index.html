@@ -1012,6 +1012,155 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
             filter: grayscale(.65) brightness(.55) !important;
         }
 
+
+        /* ---------- Ajuste fino de navegación y galerías ---------- */
+        @media (max-width: 1580px) {
+            header {
+                width: calc(100% - 36px);
+                max-width: 1240px;
+                gap: 10px;
+                padding: 9px 12px 9px 18px;
+            }
+            .brand { gap: 9px; }
+            .brand-name { font-size: clamp(1.18rem, 2vw, 1.42rem); }
+            .nav-actions { flex: 0 0 auto; margin-left: auto; gap: 3px; }
+            .menu-btn { display: flex !important; }
+            nav.main-nav {
+                position: absolute;
+                top: calc(100% + 12px);
+                left: 0;
+                right: 0;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                max-height: min(70vh, 520px);
+                overflow-x: hidden;
+                overflow-y: auto;
+                white-space: normal;
+                padding: 13px;
+                background: rgba(12, 7, 28, .96);
+                backdrop-filter: blur(22px);
+                -webkit-backdrop-filter: blur(22px);
+                border: 1px solid rgba(192, 132, 252, .58);
+                border-radius: 20px;
+                box-shadow: 0 12px 35px rgba(0, 0, 0, .50),
+                            0 0 18px rgba(168, 85, 247, .26);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-8px);
+                transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+                scrollbar-width: thin;
+                z-index: 60;
+            }
+            nav.main-nav.open {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+            nav.main-nav a {
+                flex: 0 1 auto;
+                min-width: 104px;
+                text-align: center;
+                padding: 10px 12px;
+                white-space: nowrap;
+            }
+        }
+
+        @media (min-width: 1581px) {
+            header { max-width: 1560px; }
+            .brand-name { font-size: 1.48rem; }
+            nav.main-nav { gap: 2px; }
+            nav.main-nav a { font-size: .82rem; padding: 7px 6px; }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                width: calc(100% - 20px);
+                top: 10px;
+                padding: 7px 9px 7px 13px;
+                border-radius: 24px;
+            }
+            .brand-icon { width: 23px; height: 23px; }
+            .brand-name { font-size: 1.2rem; }
+            .nav-actions .icon-btn { width: 34px; height: 34px; }
+            nav.main-nav { justify-content: stretch; }
+            nav.main-nav a { flex: 1 1 42%; min-width: 0; }
+        }
+
+        /* Fotos completas, sin recortar caras ni partes importantes */
+        .photo-grid.carousel-track {
+            align-items: center;
+            justify-content: flex-start !important;
+            gap: 24px;
+            padding: 28px max(46px, calc((100% - 390px) / 2)) 34px;
+            min-height: 360px;
+        }
+        .carousel-track > .polaroid {
+            flex: 0 0 min(350px, 82vw);
+            width: min(350px, 82vw);
+            min-width: 0;
+            padding: 12px 12px 15px;
+            margin: 9px 0;
+            scroll-snap-align: center;
+        }
+        .polaroid img {
+            display: block;
+            width: 100%;
+            height: clamp(220px, 38vh, 330px);
+            aspect-ratio: auto;
+            object-fit: contain !important;
+            object-position: center;
+            background: #eee8f2;
+            border-radius: 2px;
+        }
+        .lightbox img {
+            width: auto;
+            height: auto;
+            max-width: 94vw;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        /* Las imágenes de dibujos se muestran completas dentro del paspartú */
+        .carousel-track > .art {
+            flex: 0 0 min(350px, 84vw);
+            width: min(350px, 84vw);
+        }
+        .art .frame { padding: 12px; }
+        .art .mat { padding: 10px; }
+        .art .mat img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 44vh;
+            object-fit: contain;
+            object-position: center;
+            background: #fbf6ee;
+        }
+        .carousel-track > .art,
+        .carousel-track > .polaroid {
+            transform-origin: center center;
+        }
+
+        @media (max-width: 620px) {
+            .photo-grid.carousel-track {
+                min-height: 0;
+                padding: 22px 10vw 28px;
+                gap: 14px;
+            }
+            .carousel-track > .polaroid {
+                flex-basis: 80vw;
+                width: 80vw;
+            }
+            .polaroid img { height: clamp(210px, 42vh, 310px); }
+            .carousel-track > .art { flex-basis: 82vw; width: 82vw; }
+        }
+
 </style>
 </head>
 <body>
@@ -1232,7 +1381,7 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         <!-- 7. GALERÍA -->
         <section class="sec" id="galeria">
             <div class="wrap">
-                <div class="sec-head anim"><h2>Nuestra galería</h2><p>Cada dibujo que guardas se enmarca y se queda aquí. Se guardan en este navegador, en este mismo dispositivo.</p></div>
+                <div class="sec-head anim"><h2>Nuestra galería</h2><p>Cada dibujo que guardas se enmarca y se comparte en la nube cuando ambos están conectados.</p></div>
                 <p class="cloud-note"></p>
                 <div class="carousel-shell" data-track="gallery" aria-label="Carrusel de dibujos">
                     <button class="carousel-arrow" type="button" data-direction="prev" aria-label="Dibujo anterior">‹</button>
@@ -1246,7 +1395,7 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         <!-- 9. FOTOS -->
         <section class="sec" id="fotos">
             <div class="wrap" style="max-width:1100px">
-                <div class="sec-head anim"><h2>Nuestras fotos</h2><p>Sube sus fotos y se quedan guardadas aquí, con un recuerdo escrito debajo de cada una.</p></div>
+                <div class="sec-head anim"><h2>Nuestras fotos</h2><p>Sube sus fotos y compártanlas en la nube, con un recuerdo escrito debajo de cada una.</p></div>
                 <div class="photo-bar anim">
                     <button class="btn btn-primary" id="photoAdd">+ Subir fotos</button>
                     <input type="file" id="photoInput" accept="image/*" multiple hidden>
@@ -1909,23 +2058,52 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         state: 'off', message: '', fs: null, storageApi: null, storage: null, authApi: null, auth: null, db: null, room: null, unsubs: [], watchers: [],
         configured() { return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); },
         setState(s, msg) { this.state = s; this.message = msg || ''; updateCloudUI(); },
+        async ensureAnonymousUser() {
+            if (!this.auth || !this.authApi) throw new Error('Firebase Authentication no está inicializado.');
+            // Espera a que Firebase restaure el usuario anónimo persistido en este navegador.
+            const restoredUser = await new Promise((resolve, reject) => {
+                let unsub = null;
+                let settled = false;
+                unsub = this.authApi.onAuthStateChanged(this.auth, (user) => {
+                    if (settled) return;
+                    settled = true;
+                    if (unsub) unsub();
+                    resolve(user || null);
+                }, (error) => {
+                    if (settled) return;
+                    settled = true;
+                    if (unsub) unsub();
+                    reject(error);
+                });
+            });
+            if (restoredUser) return restoredUser;
+            const credential = await this.authApi.signInAnonymously(this.auth);
+            return credential.user;
+        },
         async loadSdk() {
-            // Firebase Auth y los módulos web no deben ejecutarse desde file://.
-            // En ese caso indicamos la causa real en lugar del error genérico.
+            // Auth y Firestore no funcionan al abrir el HTML con doble clic (file://).
             if (location.protocol === 'file:') {
-                const err = new Error('Esta página se abrió con doble clic (file://). Abre la versión publicada en HTTPS para conectar Firebase y sincronizar los dos dispositivos.');
+                const err = new Error('Estás abriendo el HTML con doble clic (file://). Súbelo a Firebase Hosting y abre el enlace HTTPS en ambos dispositivos.');
                 err.code = 'app/unsupported-file-origin';
                 throw err;
             }
-            if (this.fs) { if (this.auth && !this.auth.currentUser) await this.authApi.signInAnonymously(this.auth); return; }
+            if (this.fs) {
+                await this.ensureAnonymousUser();
+                return;
+            }
             const base = 'https://www.gstatic.com/firebasejs/' + FB_VERSION + '/';
-            const [app, fs, storageApi, authApi] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js'), import(base + 'firebase-storage.js'), import(base + 'firebase-auth.js')]);
+            const [app, fs, storageApi, authApi] = await Promise.all([
+                import(base + 'firebase-app.js'),
+                import(base + 'firebase-firestore.js'),
+                import(base + 'firebase-storage.js'),
+                import(base + 'firebase-auth.js')
+            ]);
             this.fs = fs; this.storageApi = storageApi; this.authApi = authApi;
             const firebaseApp = app.initializeApp(FIREBASE_CONFIG);
             this.db = fs.getFirestore(firebaseApp);
             this.storage = storageApi.getStorage(firebaseApp);
             this.auth = authApi.getAuth(firebaseApp);
-            await authApi.signInAnonymously(this.auth);
+            await this.ensureAnonymousUser();
         },
         async connectRoom(room) {
             if (!this.configured()) { this.setState('nocfg'); return false; }
@@ -1949,7 +2127,7 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
                     const q = c.limit ? this.fs.query(base, this.fs.orderBy('t', 'desc'), this.fs.limit(c.limit)) : base;
                     this.unsubs.push(this.fs.onSnapshot(q, (snap) => {
                         if (snap.metadata.fromCache && c.first) return;   // espera la respuesta real de la nube
-                        if (this.state !== 'on') this.setState('on');
+                        if (this.state !== 'on' && this.state !== 'error') this.setState('on');
                         c.applyRemote(snap.docs.map((d) => d.data()));
                     }, (err) => this.fail(err)));
                 });
@@ -1959,7 +2137,7 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         },
         sub(w) {
             this.unsubs.push(this.fs.onSnapshot(this.fs.collection(this.db, 'rooms', this.room, w.name), (snap) => {
-                if (this.state !== 'on') this.setState('on');
+                if (this.state !== 'on' && this.state !== 'error') this.setState('on');
                 w.cb(snap.docs.map((d) => d.data()));
             }, (err) => this.fail(err)));
         },
@@ -2010,16 +2188,31 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         },
         fail(err) {
             const code = err && err.code ? String(err.code) : '';
+            const detail = err && err.message ? String(err.message) : '';
             const denied = code === 'permission-denied' || code === 'firestore/permission-denied';
+            const storageDenied = code === 'storage/unauthorized' || code === 'storage/unauthenticated';
             const unsupportedFile = code === 'app/unsupported-file-origin';
             const unauthorized = code === 'auth/unauthorized-domain';
-            this.setState('error', unsupportedFile
-                ? 'Estás abriendo el HTML con doble clic (file://). Firebase no puede vincularlo así. Publícalo en Firebase Hosting (HTTPS) y abre ese enlace en ambos dispositivos.'
-                : unauthorized
-                    ? 'Firebase bloqueó este dominio. Agrégalo en Authentication → Settings → Authorized domains de tu proyecto.'
-                    : denied
-                        ? 'La nube no dejó entrar: revisa las reglas de Firestore y que el acceso anónimo esté habilitado.'
-                        : 'No se pudo conectar (' + (code || 'sin código') + '). Revisa internet, Authentication anónima, dominio autorizado y configuración Firebase.');
+            const anonDisabled = code === 'auth/operation-not-allowed';
+            const networkFailed = code === 'auth/network-request-failed' || code === 'unavailable';
+            let message;
+            if (unsupportedFile) {
+                message = 'Estás abriendo el HTML con doble clic (file://). Publícalo en Firebase Hosting y abre el enlace HTTPS en ambos dispositivos.';
+            } else if (unauthorized) {
+                message = 'Firebase rechazó este dominio. Agrégalo en Authentication → Configuración → Dominios autorizados.';
+            } else if (anonDisabled) {
+                message = 'El proveedor Anónimo está desactivado. En Authentication → Sign-in method, activa Anónimo; no necesitas correo ni contraseña.';
+            } else if (storageDenied) {
+                message = 'Firestore puede estar conectado, pero Storage rechazó el archivo. Revisa que hayas publicado Storage Rules y permitido el acceso de Storage a Firestore.';
+            } else if (denied) {
+                message = 'Firestore rechazó el acceso. Revisa que publicaras las reglas de rooms/members y que ambos hayan entrado a la misma sala.';
+            } else if (networkFailed) {
+                message = 'No se pudo llegar a Firebase. Revisa internet, bloqueo de red o extensiones del navegador y vuelve a intentar.';
+            } else {
+                message = 'Firebase no pudo completar la conexión (' + (code || 'sin código') + ').';
+                if (detail) message += ' Detalle: ' + detail;
+            }
+            this.setState('error', message);
             console.warn('Nube:', err);
         }
     };
@@ -2035,6 +2228,15 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
             error: Cloud.message
         };
         $('cloudStatus').textContent = texts[st] || '';
+        const cloudTitles = {
+            off: 'Nube sin conectar',
+            nocfg: 'Falta configurar Firebase',
+            connecting: 'Conectando con Firebase…',
+            on: 'Conectado a Firebase en tiempo real',
+            error: 'Error de Firebase: abre para ver el detalle'
+        };
+        $('cloudBtn').title = cloudTitles[st] || 'Estado de Firebase';
+        $('cloudBtn').setAttribute('aria-label', cloudTitles[st] || 'Estado de Firebase');
         $('cloudSetup').hidden = Cloud.configured();
         $('cloudRetry').hidden = !Cloud.configured() || st === 'on';
         document.querySelectorAll('.cloud-note').forEach((n) => {
@@ -2128,7 +2330,12 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
             if (i >= 0) c.items[i] = item; else c.items.push(item);
             c.sort(); c.prev.set(item.id, item.rev);
             const ok = await persistItem(item);
-            Cloud.put(name, item);
+            // Si Firebase ya está conectado, espera a que el elemento llegue a la nube.
+            // Si todavía está conectando, queda guardado localmente y el autoguardado lo enviará al conectarse.
+            if (Cloud.state === 'on') {
+                const cloudOk = await Cloud.put(name, item);
+                if (!cloudOk) showToast('Se guardó en este dispositivo, pero no llegó a la nube. Abre el icono ☁ para ver el motivo.');
+            }
             c.fire();
             return ok;
         };
@@ -3438,6 +3645,15 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
     updateCloudUI();
 
 
+
+    window.addEventListener('online', () => {
+        const saved = loadSession();
+        if (saved && Cloud.configured() && Cloud.state !== 'on') {
+            showToast('☁ Internet volvió. Reconectando la sala…');
+            Cloud.connectRoom(saved.room);
+        }
+    });
+
     /* ===================== Juegos compartidos en Firebase ===================== */
     const gameRoles = { hang: localStorage.getItem('na.game.hang') || '', tic: localStorage.getItem('na.game.tic') || '', connect: localStorage.getItem('na.game.connect') || '', memory: localStorage.getItem('na.game.memory') || '', quiz: localStorage.getItem('na.game.quiz') || '' };
     let hangData = { word:'', guessed:[], misses:0, status:'waiting', by:'' };
@@ -3584,9 +3800,28 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
     $('menuBtn').addEventListener('click', () => {
         const open = $('mainNav').classList.toggle('open');
         $('menuBtn').setAttribute('aria-expanded', open);
+        $('menuBtn').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     });
     $('mainNav').addEventListener('click', (e) => {
-        if (e.target.tagName === 'A') { $('mainNav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); }
+        if (e.target.closest('a')) {
+            $('mainNav').classList.remove('open');
+            $('menuBtn').setAttribute('aria-expanded', 'false');
+            $('menuBtn').setAttribute('aria-label', 'Abrir menú');
+        }
+    });
+    document.addEventListener('click', (e) => {
+        const header = $('mainNav').closest('header');
+        if (header && !header.contains(e.target) && $('mainNav').classList.contains('open')) {
+            $('mainNav').classList.remove('open');
+            $('menuBtn').setAttribute('aria-expanded', 'false');
+            $('menuBtn').setAttribute('aria-label', 'Abrir menú');
+        }
+    });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1580 && $('mainNav').classList.contains('open')) {
+            $('mainNav').classList.remove('open');
+            $('menuBtn').setAttribute('aria-expanded', 'false');
+        }
     });
 
     /* ===================== Rompecabezas ===================== */
