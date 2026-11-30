@@ -156,6 +156,7 @@
         #fotos { --enter: popUp; }
         #suenos { --enter: zoomIn; }
         #sala { --enter: riseUp; }
+        #mascota { --enter: riseUp; }
         .center { text-align: center; }
 
         .sec-head { text-align: center; margin-bottom: 40px; }
@@ -724,7 +725,294 @@
         .tic-cell{aspect-ratio:1;border:1px solid var(--glass-border);border-radius:14px;background:var(--surface);color:var(--rose);font-size:2.3rem;font-weight:700;cursor:pointer}
         .game-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 
-    </style>
+    
+.extra-status,.extra-work{padding:15px;border-radius:16px;background:rgba(255,255,255,.08);margin:12px 0}.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.extra-tile{padding:16px;border-radius:16px;border:1px solid #ffffff30;background:#ffffff10;color:inherit;text-align:left;cursor:pointer}.extra-tile:hover{background:#ffffff20}.extra-tile b{display:block;margin:7px 0}.extra-work{min-height:180px}.extra-work input,.extra-work textarea,.extra-work select{display:block;width:100%;padding:11px;margin:8px 0;border-radius:10px;background:#21172d;color:inherit;border:1px solid #ffffff40}.extra-work textarea{min-height:85px}.extra-btn{padding:10px 14px;border:0;border-radius:10px;background:#c65b99;color:white;cursor:pointer;margin:5px}.extra-entry{padding:10px;background:#ffffff12;border-radius:10px;margin:7px 0;overflow-wrap:anywhere}.extra-canvas{width:100%;height:230px;background:white;border-radius:10px;touch-action:none}@media(max-width:600px){.extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Rediseño: zona de juegos y mascota */
+.game-hub-head{margin:42px 0 8px;text-align:center}.game-hub-head h3{font:600 clamp(1.8rem,4vw,2.5rem) 'Cormorant Garamond',serif;text-shadow:0 0 22px rgba(192,132,252,.45)}.game-hub-head p{color:var(--text-muted)}
+.games-grid-extra{margin-top:16px}.games-grid-extra .game-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(28,18,48,.78),rgba(15,12,35,.68));border-color:rgba(205,160,255,.25);transition:transform .25s,border-color .25s,box-shadow .25s}.games-grid-extra .game-card:hover{transform:translateY(-4px);border-color:rgba(232,121,249,.65);box-shadow:0 12px 36px rgba(139,92,246,.2)}
+.connect-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:10px;background:rgba(70,55,130,.35);border-radius:15px}.connect-cell{aspect-ratio:1;border:1px solid #ffffff25;border-radius:50%;background:rgba(12,9,28,.75);font-size:clamp(1rem,3vw,1.7rem);cursor:pointer}.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.memory-card{aspect-ratio:1;border:1px solid rgba(216,180,254,.3);border-radius:12px;background:linear-gradient(145deg,rgba(124,58,237,.35),rgba(219,39,119,.25));color:white;font-size:clamp(1.2rem,3vw,1.8rem);cursor:pointer}.memory-card.matched{background:rgba(34,197,94,.22);opacity:.65}.truth-card{min-height:88px;display:grid;place-items:center;text-align:center;padding:18px;margin:15px 0;border-radius:16px;background:radial-gradient(circle at 50% 0,rgba(217,70,239,.22),rgba(99,52,160,.12));border:1px solid rgba(216,180,254,.22);font-size:1.05rem;line-height:1.5}.game-card textarea.game-input{resize:vertical;min-height:64px}
+.pet-wrap{max-width:850px}.pet-stage{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);text-align:center;background:linear-gradient(145deg,rgba(31,18,55,.8),rgba(13,10,31,.78));border:1px solid rgba(216,180,254,.3);box-shadow:0 0 55px rgba(139,92,246,.18),inset 0 0 35px rgba(236,72,153,.06)}.pet-aura{position:absolute;width:260px;height:260px;left:50%;top:5px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,70,239,.22),transparent 70%);pointer-events:none}.pet-character{position:relative;font-size:clamp(6rem,18vw,9rem);line-height:1.35;filter:drop-shadow(0 0 24px rgba(232,121,249,.48));animation:petFloat 3.2s ease-in-out infinite}.pet-stage h3{font:600 2rem 'Cormorant Garamond',serif}.pet-stage>p{color:var(--text-muted);margin:8px 0 20px}.pet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:left;margin:24px 0}.pet-stats span{display:block;color:var(--text-muted);font-size:.9rem}.pet-stats strong{display:block;margin:5px 0}.pet-meter{height:9px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}.pet-meter i{display:block;height:100%;width:80%;border-radius:20px;background:linear-gradient(90deg,#c084fc,#f472b6);box-shadow:0 0 12px #c084fc;transition:width .3s}.pet-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.pet-actions .btn{border:1px solid rgba(255,255,255,.25)}.pet-sync{font-size:.8rem;margin-top:18px!important;opacity:.75}@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+/* La noche toma un tono violeta con luces RGB suaves; el día conserva el fondo original */
+body.night-mode{--glass-bg:rgba(12,7,30,.78);--glass-border:rgba(192,132,252,.42);--primary-glow:rgba(168,85,247,.8)}
+body.night-mode:after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 8% 18%,rgba(168,85,247,.14),transparent 35%),radial-gradient(ellipse at 92% 22%,rgba(34,211,238,.10),transparent 34%),radial-gradient(ellipse at 52% 100%,rgba(236,72,153,.12),transparent 40%);mix-blend-mode:screen;animation:rgbBreath 9s ease-in-out infinite alternate}
+body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box-shadow:0 0 24px rgba(139,92,246,.14),0 15px 40px rgba(0,0,0,.35),inset 0 0 18px rgba(56,189,248,.035)}
+@keyframes rgbBreath{from{opacity:.55;filter:hue-rotate(0deg)}to{opacity:1;filter:hue-rotate(24deg)}}
+@media(max-width:620px){.pet-stats{grid-template-columns:1fr;gap:10px}.pet-actions .btn{flex:1;justify-content:center}.games-grid-extra{grid-template-columns:1fr}}
+
+
+        /* ---------- Carruseles dinámicos: recuerdos y dibujos ---------- */
+        .carousel-shell { position: relative; width: 100%; margin: 8px auto 0; }
+        .carousel-track {
+            display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important;
+            align-items: center; gap: 28px; overflow-x: auto; overflow-y: hidden;
+            padding: 26px max(24px, calc((100% - 340px) / 2)) 30px;
+            scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+            overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch;
+            scroll-padding-inline: 24px;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-track > .art { flex: 0 0 min(340px, 82vw); width: min(340px, 82vw); max-width: 100%; margin: 0; scroll-snap-align: center; }
+        .carousel-track > .polaroid { flex: 0 0 min(280px, 78vw); width: min(280px, 78vw); min-width: 0; margin: 8px 0; scroll-snap-align: center; }
+        .carousel-track > .gallery-empty, .carousel-track > .photo-empty { flex: 0 0 100%; width: 100%; scroll-snap-align: center; }
+        .carousel-track > .art, .carousel-track > .polaroid { opacity: .72; filter: saturate(.82); transition: opacity .45s ease, filter .45s ease, transform .45s ease; }
+        .carousel-track > .is-active { opacity: 1; filter: saturate(1.08) drop-shadow(0 12px 24px rgba(210, 125, 255, .18)); }
+        .carousel-track > .art.is-active { transform: translateY(-5px) scale(1.015); }
+        .carousel-track > .polaroid.is-active { transform: rotate(0deg) translateY(-5px) scale(1.025); }
+        .carousel-footer { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; min-height: 42px; margin: 0 auto 8px; }
+        .carousel-count { min-width: 48px; color: var(--text-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+        .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 7px; max-width: min(55vw, 420px); overflow: hidden; }
+        .carousel-dot { border: 0; padding: 0; width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.38); cursor: pointer; transition: width .3s, background .3s, transform .3s; }
+        .carousel-dot.active { width: 23px; background: linear-gradient(90deg, #f472b6, #c084fc); box-shadow: 0 0 13px rgba(214, 137, 255, .55); }
+        .carousel-arrow { position: absolute; z-index: 4; top: 42%; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.32); color: #fff; font-size: 1.8rem; line-height: 1; background: rgba(24,16,38,.68); backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.28); cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s; }
+        .carousel-arrow:hover { transform: scale(1.1); background: rgba(135,77,167,.82); box-shadow: 0 0 22px rgba(214,137,255,.35); }
+        .carousel-arrow:active { transform: scale(.94); }
+        .carousel-arrow[data-direction="prev"] { left: 2px; }
+        .carousel-arrow[data-direction="next"] { right: 2px; }
+        .carousel-hint { font-size: .76rem; color: var(--text-muted); opacity: .8; }
+        .carousel-shell.is-empty .carousel-arrow, .carousel-shell.is-empty .carousel-footer { display: none; }
+        @keyframes memorySlideIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .carousel-track > .art.entering, .carousel-track > .polaroid:not(.still) { animation: memorySlideIn .7s cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(min(var(--i, 0), 5) * 65ms); }
+        @media (max-width: 620px) {
+            .carousel-track { gap: 16px; padding: 22px 12vw 24px; }
+            .carousel-track > .art { flex-basis: 82vw; width: 82vw; }
+            .carousel-track > .polaroid { flex-basis: 76vw; width: 76vw; }
+            .carousel-arrow { width: 34px; height: 34px; top: 39%; font-size: 1.5rem; }
+            .carousel-arrow[data-direction="prev"] { left: 0; }
+            .carousel-arrow[data-direction="next"] { right: 0; }
+            .carousel-footer { gap: 9px; }
+            .carousel-hint { flex-basis: 100%; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-track { scroll-behavior: auto; }
+            .carousel-track > .art, .carousel-track > .polaroid { animation: none !important; transition: none !important; }
+        }
+
+
+
+        /* ---------- Tema nocturno real: morado profundo + tira LED ---------- */
+        body.night-mode {
+            --primary-glow: rgba(168, 85, 247, .88);
+            --glass-bg: rgba(9, 5, 25, .88);
+            --glass-border: rgba(192, 132, 252, .62);
+            --text-main: #fbf7ff;
+            --text-muted: rgba(231, 218, 255, .88);
+            --rose: #d879ff;
+            --lilac: #c4a1ff;
+            background: #05020d;
+            color: #fbf7ff;
+        }
+
+        /* Oscurece el paisaje completo, no solo las tarjetas */
+        body.night-mode .scene3d { background: #05020d; }
+        body.night-mode #baseLayer,
+        body.night-mode #foreLayer {
+            filter: brightness(.34) saturate(.88) hue-rotate(24deg) contrast(1.12) !important;
+        }
+        body.night-mode .rays { opacity: .10; filter: hue-rotate(235deg) saturate(.55); }
+        body.night-mode .atmosphere-overlay {
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(55, 16, 92, .24) 0%, rgba(13, 5, 31, .70) 54%, rgba(3, 1, 10, .91) 100%),
+                linear-gradient(180deg, rgba(5, 2, 15, .66) 0%, rgba(12, 4, 29, .52) 42%, rgba(3, 1, 10, .88) 100%) !important;
+        }
+
+        /* Cristal oscuro con resplandor violeta */
+        body.night-mode .glass {
+            background: linear-gradient(145deg, rgba(17, 8, 39, .91), rgba(7, 4, 22, .88)) !important;
+            border: 1px solid rgba(181, 124, 255, .52) !important;
+            box-shadow:
+                0 0 0 1px rgba(177, 112, 255, .12) inset,
+                0 0 13px rgba(151, 71, 255, .24),
+                0 0 30px rgba(116, 44, 214, .18),
+                0 18px 42px rgba(0, 0, 0, .58) !important;
+        }
+
+        body.night-mode header {
+            background: linear-gradient(100deg, rgba(13, 6, 30, .96), rgba(25, 9, 48, .94)) !important;
+            border-color: rgba(192, 132, 252, .78) !important;
+            box-shadow:
+                0 0 7px rgba(190, 130, 255, .75),
+                0 0 20px rgba(147, 51, 234, .55),
+                0 0 42px rgba(126, 34, 206, .30),
+                inset 0 0 12px rgba(192, 132, 252, .12) !important;
+        }
+        body.night-mode nav.main-nav a.active {
+            background: rgba(139, 92, 246, .30) !important;
+            box-shadow: 0 0 9px rgba(192, 132, 252, .55), inset 0 0 12px rgba(168, 85, 247, .18) !important;
+        }
+        body.night-mode .icon-btn:hover {
+            background: rgba(139, 92, 246, .22) !important;
+            border-color: rgba(216, 180, 254, .7) !important;
+            box-shadow: 0 0 14px rgba(168, 85, 247, .55);
+        }
+        body.night-mode .btn-primary {
+            background: linear-gradient(120deg, #6d28d9, #9333ea 48%, #c026d3) !important;
+            border-color: rgba(221, 190, 255, .82) !important;
+            box-shadow: 0 0 12px rgba(168, 85, 247, .72), 0 0 28px rgba(126, 34, 206, .42), inset 0 0 9px rgba(255,255,255,.16) !important;
+        }
+        body.night-mode .btn-secondary {
+            background: rgba(19, 8, 42, .88) !important;
+            border-color: rgba(192, 132, 252, .66) !important;
+            box-shadow: 0 0 12px rgba(139, 92, 246, .24);
+        }
+        body.night-mode .sec-head h2,
+        body.night-mode .hero h1 {
+            text-shadow: 0 0 8px rgba(196, 161, 255, .48), 0 0 24px rgba(147, 51, 234, .45), 0 5px 25px rgba(0,0,0,.9) !important;
+        }
+        body.night-mode .hero-names,
+        body.night-mode .tl-date {
+            color: #e9c8ff !important;
+            text-shadow: 0 0 9px rgba(192,132,252,.72), 0 0 18px rgba(168,85,247,.42);
+        }
+
+        /* Bordes LED violetas en las tarjetas interactivas */
+        body.night-mode .pet-stage,
+        body.night-mode .counter-wrap,
+        body.night-mode .tl-card,
+        body.night-mode .carousel-track > .art,
+        body.night-mode .carousel-track > .polaroid,
+        body.night-mode .extra-tile,
+        body.night-mode .game-card,
+        body.night-mode .game-tile {
+            border-color: rgba(184, 132, 255, .58) !important;
+            box-shadow: 0 0 8px rgba(168, 85, 247, .24), 0 0 19px rgba(126, 34, 206, .18) !important;
+        }
+
+        /* Tira LED ambiental alrededor de la pantalla */
+        body.night-mode::after {
+            content: "";
+            position: fixed;
+            inset: 3px;
+            z-index: 90;
+            pointer-events: none;
+            border: 2px solid rgba(183, 123, 255, .72);
+            box-shadow:
+                inset 0 0 7px rgba(192, 132, 252, .34),
+                0 0 7px rgba(192, 132, 252, .86),
+                0 0 17px rgba(147, 51, 234, .62),
+                0 0 34px rgba(126, 34, 206, .34);
+            animation: purpleLedBreath 3.8s ease-in-out infinite alternate;
+        }
+        @keyframes purpleLedBreath {
+            from {
+                opacity: .72;
+                border-color: rgba(192, 132, 252, .56);
+                box-shadow: inset 0 0 5px rgba(192,132,252,.24), 0 0 6px rgba(192,132,252,.58), 0 0 14px rgba(147,51,234,.42);
+            }
+            to {
+                opacity: 1;
+                border-color: rgba(232, 199, 255, .95);
+                box-shadow: inset 0 0 10px rgba(192,132,252,.46), 0 0 10px rgba(216,180,254,.95), 0 0 25px rgba(147,51,234,.72), 0 0 42px rgba(126,34,206,.42);
+            }
+        }
+
+        /* Entradas y controles también conservan el ambiente oscuro */
+        body.night-mode input,
+        body.night-mode textarea,
+        body.night-mode select {
+            color: #fff !important;
+            background: rgba(11, 5, 28, .94) !important;
+            border-color: rgba(184, 132, 255, .52) !important;
+            box-shadow: inset 0 0 9px rgba(126, 34, 206, .12);
+        }
+        body.night-mode .sec {
+            scrollbar-color: rgba(168, 85, 247, .78) rgba(12, 5, 28, .35);
+        }
+
+
+        /* Tira LED dinámica: varios segmentos recorren el marco */
+        @property --led-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        body.night-mode::before {
+            content: "";
+            position: fixed;
+            inset: 2px;
+            z-index: 91;
+            pointer-events: none;
+            padding: 3px;
+            border-radius: 13px;
+            background: repeating-conic-gradient(
+                from var(--led-angle),
+                transparent 0deg 22deg,
+                rgba(126, 34, 206, .28) 25deg,
+                #7e22ce 28deg,
+                #c084fc 30deg,
+                #f5d0fe 32deg,
+                #ffffff 33deg,
+                #c084fc 36deg,
+                rgba(147, 51, 234, .55) 40deg,
+                transparent 44deg,
+                transparent 120deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            filter:
+                drop-shadow(0 0 4px rgba(216, 180, 254, .98))
+                drop-shadow(0 0 10px rgba(168, 85, 247, .88))
+                drop-shadow(0 0 21px rgba(126, 34, 206, .58));
+            animation: ledCircuitTravel 6s linear infinite;
+        }
+
+        @keyframes ledCircuitTravel {
+            from { --led-angle: 0deg; }
+            to   { --led-angle: 360deg; }
+        }
+
+        /* El marco base respira debajo de los segmentos móviles */
+        body.night-mode::after {
+            z-index: 90;
+            border-width: 2px;
+            border-color: rgba(192, 132, 252, .56);
+            box-shadow:
+                inset 0 0 8px rgba(192, 132, 252, .30),
+                0 0 6px rgba(192, 132, 252, .58),
+                0 0 17px rgba(147, 51, 234, .42),
+                0 0 32px rgba(126, 34, 206, .24);
+            animation: purpleLedBreath 3.8s ease-in-out infinite alternate;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.night-mode::before,
+            body.night-mode::after {
+                animation: none !important;
+            }
+        }
+
+
+        /* Solo el FONDO principal recibe el filtro oscuro neutro.
+           El contenido, los títulos y la tira LED quedan intactos. */
+        body.night-mode #baseLayer {
+            filter: brightness(.43) saturate(.78) grayscale(.12) contrast(1.08) !important;
+        }
+        body.night-mode #foreLayer {
+            filter: brightness(.43) saturate(.78) grayscale(.12) contrast(1.08) !important;
+        }
+        body.night-mode .scene3d {
+            background: #180b1d !important;
+        }
+        body.night-mode .atmosphere-overlay {
+            /* Capa translúcida oscura sobre TODA la imagen de fondo */
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(5, 3, 9, .76) 0%,
+                    rgba(4, 2, 8, .82) 48%,
+                    rgba(1, 1, 3, .90) 100%
+                ) !important;
+        }
+        /* El resplandor ambiental no debe volver morado todo el paisaje */
+        body.night-mode .rays {
+            opacity: .055 !important;
+            filter: grayscale(.65) brightness(.55) !important;
+        }
+
+</style>
 </head>
 <body>
 
@@ -787,6 +1075,7 @@
             <a href="#galeria" data-sec="galeria">Dibujos</a>
             <a href="#puzzle" data-sec="puzzle">Rompecabezas</a>
             <a href="#juegos" data-sec="juegos">Juegos</a>
+            <a href="#mascota" data-sec="mascota">🐻 Mascota</a>
             <a href="#creditos" data-sec="creditos">Créditos</a>
         </nav>
 
@@ -945,7 +1234,12 @@
             <div class="wrap">
                 <div class="sec-head anim"><h2>Nuestra galería</h2><p>Cada dibujo que guardas se enmarca y se queda aquí. Se guardan en este navegador, en este mismo dispositivo.</p></div>
                 <p class="cloud-note"></p>
-                <div class="gallery" id="gallery"></div>
+                <div class="carousel-shell" data-track="gallery" aria-label="Carrusel de dibujos">
+                    <button class="carousel-arrow" type="button" data-direction="prev" aria-label="Dibujo anterior">‹</button>
+                    <div class="gallery carousel-track" id="gallery" tabindex="0" aria-label="Dibujos guardados"></div>
+                    <button class="carousel-arrow" type="button" data-direction="next" aria-label="Siguiente dibujo">›</button>
+                    <div class="carousel-footer"><span class="carousel-count" id="galleryCount">0 / 0</span><div class="carousel-dots" id="galleryDots" aria-label="Elegir dibujo"></div><span class="carousel-hint">Desliza para ver más ✨</span></div>
+                </div>
             </div>
         </section>
 
@@ -958,7 +1252,12 @@
                     <input type="file" id="photoInput" accept="image/*" multiple hidden>
                 </div>
                 <p class="cloud-note"></p>
-                <div class="photo-grid" id="photoGrid"></div>
+                <div class="carousel-shell" data-track="photoGrid" aria-label="Carrusel de fotografías">
+                    <button class="carousel-arrow" type="button" data-direction="prev" aria-label="Foto anterior">‹</button>
+                    <div class="photo-grid carousel-track" id="photoGrid" tabindex="0" aria-label="Fotos guardadas"></div>
+                    <button class="carousel-arrow" type="button" data-direction="next" aria-label="Siguiente foto">›</button>
+                    <div class="carousel-footer"><span class="carousel-count" id="photoGridCount">0 / 0</span><div class="carousel-dots" id="photoGridDots" aria-label="Elegir foto"></div><span class="carousel-hint">Desliza para recorrer sus recuerdos 💗</span></div>
+                </div>
             </div>
         </section>
 
@@ -1090,12 +1389,30 @@
                         <div class="game-actions"><button type="button" id="ticReset">Reiniciar gato</button></div>
                     </article>
                 </div>
-                <p class="game-status" style="text-align:center;margin-top:18px">Para jugar en línea, ambos deben entrar a la misma página publicada en HTTPS y a la misma sala de Firebase.</p>
+                <div class="game-hub-head"><h3>🎮 Más juegos para dos</h3><p>Juegos rápidos y claros, dentro de la zona de juegos.</p></div>
+                <div class="games-grid games-grid-extra">
+                  <article class="game-card"><h3>🟡 Conecta 4</h3><p>Jueguen en línea por turnos.</p><div class="game-role" aria-label="Elegir ficha de Conecta 4"><button type="button" data-game-role="connect" data-role="🔴">Soy 🔴</button><button type="button" data-game-role="connect" data-role="🟡">Soy 🟡</button></div><div id="connectBoard" class="connect-board"></div><p class="game-status" id="connectStatus">Turno: 🔴</p><div class="game-actions"><button id="connectReset">Nueva partida</button></div></article>
+                  <article class="game-card"><h3>🃏 Memorama</h3><p>Encuentren las ocho parejas en línea y por turnos.</p><div class="game-role" aria-label="Elegir jugador de Memorama"><button type="button" data-game-role="memory" data-role="1">Soy Jugador 1</button><button type="button" data-game-role="memory" data-role="2">Soy Jugador 2</button></div><div id="memoryBoard" class="memory-board"></div><p class="game-status" id="memoryStatus">Parejas: 0 de 8</p><div class="game-actions"><button id="memoryReset">Mezclar cartas</button></div></article>
+                  <article class="game-card"><h3>💞 ¿Cuánto nos conocemos?</h3><p>Respondan desde sus dispositivos y comparen sus respuestas.</p><div class="game-role" aria-label="Elegir jugador del cuestionario"><button type="button" data-game-role="quiz" data-role="1">Soy Jugador 1</button><button type="button" data-game-role="quiz" data-role="2">Soy Jugador 2</button></div><h4 id="quizQuestion">¿Cuál sería nuestro viaje ideal juntos?</h4><textarea id="quizAnswer" class="game-input" rows="2" placeholder="Escribe tu respuesta"></textarea><div class="game-actions"><button id="quizSave">Guardar respuesta</button><button id="quizNext">Otra pregunta</button></div><div id="quizAnswers" class="game-status"></div></article>
+                  <article class="game-card"><h3>🎲 Verdad o reto</h3><p>Una pregunta o reto al azar para conocerse y reír.</p><div id="truthCard" class="truth-card">Presiona para descubrir tu turno ✨</div><div class="game-actions"><button id="truthNext">Sacar tarjeta</button></div></article>
+                  <article class="game-card"><h3>🎡 Ruleta de planes</h3><p>Que el azar decida qué hacer juntos.</p><div id="rouletteResult" class="truth-card">¿Qué hacemos ahora?</div><div class="game-actions"><button id="rouletteSpin">Girar ruleta</button></div></article>
+                </div>
+                <p class="game-status cloud-note" style="text-align:center;margin-top:18px">Los juegos, turnos y resultados se sincronizan cuando ambos están conectados a la misma sala Firebase.</p>
             </div>
         </section>
 
         <!-- Créditos en su propio apartado; no aparecen sobre el encabezado de otras secciones -->
-        <section class="sec" id="creditos">
+<section class="sec" id="mascota">
+ <div class="wrap pet-wrap">
+  <div class="sec-head anim"><h2>Nuestra mascota 🐻</h2><p>Un pequeño compañero que los dos pueden cuidar. Denle comida, jueguen y mantengan su felicidad.</p></div>
+  <div class="pet-stage glass"><div class="pet-aura"></div><div id="petCharacter" class="pet-character" aria-live="polite">🐻</div><h3 id="petName">Miel</h3><p id="petMessage">¡Hola! Me alegra estar con ustedes 💗</p>
+   <div class="pet-stats"><div><span>🍓 Hambre</span><strong id="petHunger">80%</strong><div class="pet-meter"><i id="petHungerBar"></i></div></div><div><span>✨ Felicidad</span><strong id="petHappy">85%</strong><div class="pet-meter"><i id="petHappyBar"></i></div></div><div><span>⚡ Energía</span><strong id="petEnergy">90%</strong><div class="pet-meter"><i id="petEnergyBar"></i></div></div></div>
+   <div class="pet-actions"><button class="btn btn-primary" id="petFeed">🍓 Dar comida</button><button class="btn btn-secondary" id="petPlay">🧸 Jugar</button><button class="btn btn-secondary" id="petRest">🌙 Descansar</button></div>
+   <p class="pet-sync" id="petSync">Se guarda en este dispositivo; al conectar Firebase se puede compartir.</p>
+  </div>
+ </div>
+</section>
+<section class="sec" id="creditos">
             <div class="wrap" style="max-width:900px">
                 <div class="sec-head anim">
                     <h2>Créditos ❤️</h2>
@@ -1115,7 +1432,7 @@
     <div class="modal" id="cloudPanel" hidden>
         <div class="glass modal-card" role="dialog" aria-label="Nube de pareja">
             <h3>☁ Nube de pareja</h3>
-            <p>Con la nube, todo lo que escriban, suban o dibujen aparece también en el teléfono o la computadora del otro. Se conecta sola con la contraseña de entrada.</p>
+            <p>Con la nube, los cambios, juegos, turnos, fotos y dibujos se comparten en tiempo real. Ambos deben entrar con la misma contraseña desde la página publicada en HTTPS.</p>
             <div id="cloudSetup" hidden>
                 <p>Falta un paso, una sola vez: crear la nube (gratis) y pegar sus datos en el archivo. Está explicado en <b>COMO_ACTIVAR_NUBE.md</b>.</p>
             </div>
@@ -1201,7 +1518,7 @@
     /* ===================== Fondo: pétalos y destellos ===================== */
     const canvas = $('effects-canvas');
     const ctx = canvas.getContext('2d');
-    let width, height, time = 0, isNight = false;
+    let width, height, time = 0, isNight = false, manualThemeOverride = false;
     let petals = [], sparks = [];
 
     function resize() {
@@ -1301,11 +1618,22 @@
         showToast('✨ Un poquito de magia para ti');
     }
 
+    function applyClockTheme(force = false) {
+        if (manualThemeOverride && !force) return;
+        const hour = new Date().getHours();
+        isNight = hour >= 18 || hour < 6;
+        document.body.classList.toggle('night-mode', isNight);
+        const themeButton = document.querySelector('[aria-label="Cambiar ambiente"]');
+        if (themeButton) themeButton.title = isNight ? 'Ambiente nocturno automático (pulsa para cambiar temporalmente)' : 'Ambiente diurno automático (pulsa para cambiar temporalmente)';
+    }
     function toggleDayNight() {
+        manualThemeOverride = true;
         isNight = !isNight;
         document.body.classList.toggle('night-mode', isNight);
         showToast(isNight ? '🌙 Ambiente nocturno' : '☀️ Ambiente de día');
     }
+    applyClockTheme(true);
+    setInterval(() => { if (!manualThemeOverride) applyClockTheme(true); }, 60000);
 
     /* ===================== Fondo 3D ===================== */
     // Medidas de la foto (1264 x 843) y posición de cada animal dentro de ella.
@@ -1606,6 +1934,15 @@
                 await this.loadSdk();
                 this.unsubs.forEach((u) => u()); this.unsubs = [];
                 this.room = room;
+                // Cada navegador registra su usuario anónimo como miembro de esta sala.
+                // Las reglas de Firebase que acompañan esta versión validan esta membresía.
+                const uid = this.auth && this.auth.currentUser && this.auth.currentUser.uid;
+                if (!uid) throw new Error('Firebase Authentication no devolvió un usuario anónimo.');
+                await this.fs.setDoc(
+                    this.fs.doc(this.db, 'rooms', room, 'members', uid),
+                    { uid, joinedAt: Date.now(), client: 'web' },
+                    { merge: true }
+                );
                 ALL_COLLS.forEach((c) => {
                     c.first = true;
                     const base = this.fs.collection(this.db, 'rooms', room, c.name);
@@ -1636,7 +1973,7 @@
                 // Las fotos, dibujos y notas de voz van a Firebase Storage; Firestore conserva solo sus enlaces.
                 for (const field of ['img','audio']) {
                     const value = remote[field];
-                    if (typeof value === 'string' && value.startsWith('data:') && value.length > 850000) {
+                    if (typeof value === 'string' && value.startsWith('data:')) {
                         const path = 'rooms/' + this.room + '/' + name + '/' + String(item.id) + '/' + field;
                         const fileRef = this.storageApi.ref(this.storage, path);
                         await this.storageApi.uploadString(fileRef, value, 'data_url');
@@ -1651,6 +1988,21 @@
                 else if (collection && !collection.big) { try { localStorage.setItem('nuestroAmor.' + name + '.v2', JSON.stringify(collection.items)); } catch (e) {} }
                 return true;
             } catch (e) { this.fail(e); return false; }
+        },
+        async mutate(name, id, updater) {
+            if (!this.db || !this.room || this.state !== 'on') return null;
+            try {
+                const ref = this.fs.doc(this.db, 'rooms', this.room, name, String(id));
+                return await this.fs.runTransaction(this.db, async (transaction) => {
+                    const snap = await transaction.get(ref);
+                    const current = snap.exists() ? snap.data() : {};
+                    const next = updater(current);
+                    if (!next) return { applied: false, value: current };
+                    const payload = Object.assign({}, next, { id: String(id) });
+                    transaction.set(ref, payload);
+                    return { applied: true, value: payload };
+                });
+            } catch (e) { this.fail(e); return null; }
         },
         del(name, id) {
             if (!this.db || !this.room) return;
@@ -2319,6 +2671,7 @@
             go.href = '#draw'; go.className = 'btn btn-primary btn-small'; go.textContent = 'Ir a dibujar';
             e.append(msg, go);
             g.appendChild(e);
+            refreshCarousel('gallery');
             return;
         }
         const animateAll = all === true || seenG.size === 0;
@@ -2329,6 +2682,7 @@
             seenG.add(d.id);
             g.appendChild(art);
         });
+        refreshCarousel('gallery');
     }
     dib.onChange = () => renderGallery();
 
@@ -2399,6 +2753,7 @@
             e.className = 'photo-empty';
             e.textContent = 'Todavía no hay fotos. Toca "Subir fotos" para poner la primera.';
             grid.appendChild(e);
+            refreshCarousel('photoGrid');
             return;
         }
         const animateAll = all === true || seenF.size === 0;
@@ -2420,6 +2775,7 @@
             card.append(del, img, cap, dt);
             grid.appendChild(card);
         });
+        refreshCarousel('photoGrid');
     }
     fotos.onChange = () => renderPhotos();
     watchBusy(fotos, $('photoGrid'));
@@ -3083,30 +3439,70 @@
 
 
     /* ===================== Juegos compartidos en Firebase ===================== */
-    const gameRoles = { hang: localStorage.getItem('na.game.hang') || '', tic: localStorage.getItem('na.game.tic') || '' };
+    const gameRoles = { hang: localStorage.getItem('na.game.hang') || '', tic: localStorage.getItem('na.game.tic') || '', connect: localStorage.getItem('na.game.connect') || '', memory: localStorage.getItem('na.game.memory') || '', quiz: localStorage.getItem('na.game.quiz') || '' };
     let hangData = { word:'', guessed:[], misses:0, status:'waiting', by:'' };
     let ticData = { board:Array(9).fill(''), turn:'X', winner:'', updated:0 };
     let gameWatchReady = false;
     const cleanWord = v => String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'').slice(0,18);
-    function gamePut(id,data){ if(Cloud.state==='on') Cloud.put('juegos',{id, ...data, updated:Date.now()}); }
+    function gamePut(id,data){ if(Cloud.state==='on') Cloud.mutate('juegos',id,current=>Object.assign({},current,data,{id,updated:Date.now()})); }
     function gameRoleButtons(){ document.querySelectorAll('[data-game-role]').forEach(b=>b.classList.toggle('selected',gameRoles[b.dataset.gameRole]===b.dataset.role)); }
     function renderHang(){
-        const role=gameRoles.hang; $('hangSetup').hidden=!(role==='1' && (!hangData.word || hangData.status!=='playing'));
-        $('hangStatus').textContent=!role?'Elige si eres Jugador 1 o Jugador 2.':!hangData.word?'Jugador 1 debe crear una palabra secreta.':hangData.status==='won'?'🎉 ¡La palabra fue descubierta!':hangData.status==='lost'?'💗 Se acabaron los intentos. La palabra era '+hangData.word:role==='1'?'Tu pareja está adivinando la palabra.':'¡Tu turno! Adivina una letra.';
+        const role=gameRoles.hang; $('hangSetup').hidden=Cloud.state!=='on'||!(role==='1' && (!hangData.word || hangData.status!=='playing'));
+        $('hangStatus').textContent=Cloud.state!=='on'?'Conecta Firebase para jugar en línea.':!role?'Elige si eres Jugador 1 o Jugador 2.':!hangData.word?'Jugador 1 debe crear una palabra secreta.':hangData.status==='won'?'🎉 ¡La palabra fue descubierta!':hangData.status==='lost'?'💗 Se acabaron los intentos. La palabra era '+hangData.word:role==='1'?'Tu pareja está adivinando la palabra.':'¡Tu turno! Adivina una letra.';
         $('hangWord').textContent=hangData.word?hangData.word.split('').map(ch=>hangData.guessed.includes(ch)?ch:'_').join(' '):'_ _ _ _ _';
         $('hangTries').textContent='Intentos restantes: '+Math.max(0,6-(hangData.misses||0));
         $('hangLetters').innerHTML='';
-        'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.disabled=!role||role!=='2'||!hangData.word||hangData.status!=='playing'||hangData.guessed.includes(ch);b.addEventListener('click',()=>hangGuess(ch));$('hangLetters').appendChild(b);});
+        'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach(ch=>{const b=document.createElement('button');b.type='button';b.textContent=ch;b.disabled=Cloud.state!=='on'||!role||role!=='2'||!hangData.word||hangData.status!=='playing'||hangData.guessed.includes(ch);b.addEventListener('click',()=>hangGuess(ch));$('hangLetters').appendChild(b);});
         gameRoleButtons();
     }
-    function hangGuess(ch){if(gameRoles.hang!=='2'||hangData.status!=='playing'||hangData.guessed.includes(ch))return;const guessed=[...hangData.guessed,ch];const misses=hangData.misses+(hangData.word.includes(ch)?0:1);const won=hangData.word.split('').every(x=>guessed.includes(x));gamePut('ahorcado',{word:hangData.word,guessed,misses,status:won?'won':misses>=6?'lost':'playing',by:hangData.by});}
-    function renderTic(){const role=gameRoles.tic;const board=$('ticBoard');board.innerHTML='';ticData.board.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='tic-cell';b.textContent=v;b.disabled=!role||!!v||!!ticData.winner||ticData.turn!==role;b.setAttribute('aria-label','Casilla '+(i+1)+' '+(v||'vacía'));b.addEventListener('click',()=>ticMove(i));board.appendChild(b);});$('ticStatus').textContent=!role?'Elige si eres ❌ o ⭕.':ticData.winner?(ticData.winner==='draw'?'Empate. ¡Buena partida!':'¡Ganó '+ticData.winner+'!'):ticData.turn===role?'Te toca jugar ('+role+').':'Esperando el movimiento de '+ticData.turn+'.';gameRoleButtons();}
+    function hangGuess(ch){
+        if(gameRoles.hang!=='2'||Cloud.state!=='on')return;
+        Cloud.mutate('juegos','ahorcado',current=>{
+            const word=String(current.word||''); const guessedNow=Array.isArray(current.guessed)?current.guessed:[];
+            if(!word||current.status!=='playing'||guessedNow.includes(ch))return null;
+            const guessed=[...guessedNow,ch]; const misses=(Number(current.misses)||0)+(word.includes(ch)?0:1);
+            const won=word.split('').every(x=>guessed.includes(x));
+            return {word,guessed,misses,status:won?'won':misses>=6?'lost':'playing',by:current.by||'1',updated:Date.now()};
+        });
+    }
+    function renderTic(){const role=gameRoles.tic;const board=$('ticBoard');board.innerHTML='';ticData.board.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='tic-cell';b.textContent=v;b.disabled=Cloud.state!=='on'||!role||!!v||!!ticData.winner||ticData.turn!==role;b.setAttribute('aria-label','Casilla '+(i+1)+' '+(v||'vacía'));b.addEventListener('click',()=>ticMove(i));board.appendChild(b);});$('ticStatus').textContent=Cloud.state!=='on'?'Conecta Firebase para jugar en línea.':!role?'Elige si eres ❌ o ⭕.':ticData.winner?(ticData.winner==='draw'?'Empate. ¡Buena partida!':'¡Ganó '+ticData.winner+'!'):ticData.turn===role?'Te toca jugar ('+role+').':'Esperando el movimiento de '+ticData.turn+'.';gameRoleButtons();}
     function ticWinner(b){for(const [a,c,d] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return b.every(Boolean)?'draw':'';}
-    function ticMove(i){const role=gameRoles.tic;if(!role||ticData.winner||ticData.turn!==role||ticData.board[i])return;const board=[...ticData.board];board[i]=role;const winner=ticWinner(board);gamePut('gato',{board,turn:role==='X'?'O':'X',winner,updated:Date.now()});}
-    document.querySelectorAll('[data-game-role]').forEach(b=>b.addEventListener('click',()=>{gameRoles[b.dataset.gameRole]=b.dataset.role;localStorage.setItem('na.game.'+b.dataset.gameRole,b.dataset.role);gameRoleButtons();renderHang();renderTic();}));
-    $('hangStart').addEventListener('click',()=>{if(gameRoles.hang!=='1')return;const word=cleanWord($('hangSecret').value);if(word.length<2){$('hangStatus').textContent='Escribe una palabra de al menos 2 letras.';return;}gamePut('ahorcado',{word,guessed:[],misses:0,status:'playing',by:'1'});$('hangSecret').value='';});
-    $('hangReset').addEventListener('click',()=>{if(gameRoles.hang==='1'){hangData={word:'',guessed:[],misses:0,status:'waiting',by:''};gamePut('ahorcado',hangData);renderHang();}else $('hangStatus').textContent='Solo Jugador 1 puede iniciar una nueva palabra.';});
-    $('ticReset').addEventListener('click',()=>{if(!gameRoles.tic)return;$('ticStatus').textContent='Reiniciando partida…';gamePut('gato',{board:Array(9).fill(''),turn:'X',winner:'',updated:Date.now()});});
+    function ticMove(i){
+        const role=gameRoles.tic; if(!role||Cloud.state!=='on')return;
+        Cloud.mutate('juegos','gato',current=>{
+            const board=Array.isArray(current.board)&&current.board.length===9?[...current.board]:Array(9).fill('');
+            const turn=current.turn||'X'; if(current.winner||turn!==role||board[i])return null;
+            board[i]=role; const winner=ticWinner(board);
+            return {board,turn:role==='X'?'O':'X',winner,updated:Date.now()};
+        });
+    }
+    async function claimGameRole(game, role) {
+        if (Cloud.state !== 'on' || !Cloud.auth || !Cloud.auth.currentUser) return false;
+        const uid = Cloud.auth.currentUser.uid;
+        const result = await Cloud.mutate('juegos', 'roleClaims', current => {
+            const claims = Object.assign({}, current.claims || {});
+            const group = Object.assign({}, claims[game] || {});
+            const owner = group[role];
+            if (owner && owner !== uid) return null;
+            const hasOtherClaim = Object.keys(group).some(key => key !== role && group[key] === uid);
+            if (owner === uid && !hasOtherClaim) return null; // ya estaba reservado: no generar escrituras repetidas
+            Object.keys(group).forEach(key => { if (group[key] === uid && key !== role) delete group[key]; });
+            group[role] = uid; claims[game] = group;
+            return { claims, updated: Date.now() };
+        });
+        return !!(result && (result.applied || (result.value && result.value.claims && result.value.claims[game] && result.value.claims[game][role] === uid)));
+    }
+    document.querySelectorAll('[data-game-role]').forEach(b=>b.addEventListener('click',async()=>{
+        const game=b.dataset.gameRole, role=b.dataset.role;
+        if (Cloud.state !== 'on') { showToast('Conéctate a Firebase antes de elegir jugador.'); return; }
+        const claimed = await claimGameRole(game, role);
+        if (!claimed) { showToast('Ese jugador ya está reservado en el otro dispositivo. Elige el otro.'); return; }
+        gameRoles[game]=role; localStorage.setItem('na.game.'+game,role);
+        gameRoleButtons(); renderHang(); renderTic(); window.__renderOnlineExtras?.();
+    }));
+    $('hangStart').addEventListener('click',()=>{if(Cloud.state!=='on'||gameRoles.hang!=='1')return;const word=cleanWord($('hangSecret').value);if(word.length<2){$('hangStatus').textContent='Escribe una palabra de al menos 2 letras.';return;}gamePut('ahorcado',{word,guessed:[],misses:0,status:'playing',by:'1'});$('hangSecret').value='';});
+    $('hangReset').addEventListener('click',()=>{if(Cloud.state!=='on'){$('hangStatus').textContent='Conecta Firebase para reiniciar en línea.';return;}if(gameRoles.hang==='1'){hangData={word:'',guessed:[],misses:0,status:'waiting',by:''};gamePut('ahorcado',hangData);renderHang();}else $('hangStatus').textContent='Solo Jugador 1 puede iniciar una nueva palabra.';});
+    $('ticReset').addEventListener('click',()=>{if(Cloud.state!=='on'||!gameRoles.tic){$('ticStatus').textContent='Conecta Firebase y elige tu ficha para reiniciar.';return;}$('ticStatus').textContent='Reiniciando partida…';gamePut('gato',{board:Array(9).fill(''),turn:'X',winner:'',updated:Date.now()});});
     Cloud.watch('juegos',items=>{const h=items.find(x=>x.id==='ahorcado');if(h){hangData={...hangData,...h};renderHang();}const t=items.find(x=>x.id==='gato');if(t){ticData={...ticData,...t};if(!Array.isArray(ticData.board)||ticData.board.length!==9)ticData.board=Array(9).fill('');renderTic();}});
     renderHang();renderTic();
 
@@ -3220,7 +3616,14 @@
     pzLevel = Math.max(0, pzDone.indexOf(false));
     if (pzDone.every(Boolean)) pzLevel = 0;
 
-    function savePz() { try { localStorage.setItem(PZ_KEY, JSON.stringify(pzDone)); } catch (err) { /* nada */ } }
+    function savePz() {
+        try { localStorage.setItem(PZ_KEY, JSON.stringify(pzDone)); } catch (err) { /* nada */ }
+        if (Cloud.state === 'on') Cloud.mutate('juegos', 'puzzleProgress', current => {
+            const remote = Array.isArray(current.done) ? current.done : new Array(PUZZLES.length).fill(false);
+            const merged = pzDone.map((done, i) => !!done || !!remote[i]);
+            return { done: merged, updated: Date.now() };
+        });
+    }
 
     function seeded(seed) {
         let a = seed >>> 0;
@@ -3658,6 +4061,306 @@
 
     resize();
     animate();
-    </script>
+    
+/* Juegos adicionales y mascota: componentes funcionales y compactos */
+(() => {
+ const $ = id => document.getElementById(id);
+ const safe = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const load = (k,d) => { try { const v=JSON.parse(localStorage.getItem('na.'+k)); return v ?? d; } catch(e){ return d; } };
+ const persist = (k,v) => { try { localStorage.setItem('na.'+k,JSON.stringify(v)); } catch(e){}; if(window.Cloud?.state==='on') Cloud.put('extras',{id:k,key:k,value:v,updatedAt:Date.now()}); };
+ // Juegos adicionales y mascota: movimientos compartidos en Firebase en tiempo real.
+ const onlineRequired = () => {
+   if (Cloud.state === 'on') return true;
+   const msg = Cloud.state === 'connecting' ? 'Conectando con Firebase…' : 'Para jugar en línea, ambos deben abrir la página publicada y conectarse a la misma sala.';
+   $('connectStatus') && ($('connectStatus').textContent = msg);
+   return false;
+ };
+ const opposite = role => role === '1' ? '2' : '1';
+ const defaultConnect = () => ({board:Array(42).fill(''),turn:'🔴',winner:'',updated:0});
+ let connectData = defaultConnect();
+ const connect=$('connectBoard');
+ const connectWinner = (board, idx) => {
+   const r=Math.floor(idx/7), c=idx%7, token=board[idx];
+   for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){
+     let n=1;
+     for(const sign of [-1,1]){let rr=r+dr*sign,cc=c+dc*sign;while(rr>=0&&rr<6&&cc>=0&&cc<7&&board[rr*7+cc]===token){n++;rr+=dr*sign;cc+=dc*sign;}}
+     if(n>=4)return token;
+   }
+   return board.every(Boolean)?'draw':'';
+ };
+ function renderConnect(){
+   if(!connect)return;
+   const role=gameRoles.connect;
+   connect.innerHTML='';
+   const board=Array.isArray(connectData.board)&&connectData.board.length===42?connectData.board:Array(42).fill('');
+   board.forEach((v,i)=>{
+     const b=document.createElement('button'); b.type='button'; b.className='connect-cell'; b.textContent=v||' '; b.setAttribute('aria-label','Casilla '+(i+1));
+     b.disabled=!role||Cloud.state!=='on'||!!connectData.winner||connectData.turn!==role||!!v;
+     b.addEventListener('click',()=>playConnect(i%7)); connect.append(b);
+   });
+   const status=$('connectStatus');
+   status.textContent=Cloud.state!=='on'?'☁ Conecta Firebase para jugar en línea.':!role?'Elige si serás 🔴 o 🟡.':connectData.winner?(connectData.winner==='draw'?'Empate. ¡Otra partida!':'¡Ganó '+connectData.winner+'!'):connectData.turn===role?'Tu turno ('+role+').':'Esperando el turno de '+connectData.turn+'.';
+   gameRoleButtons();
+ }
+ async function playConnect(col){
+   if(!onlineRequired()||!gameRoles.connect)return;
+   const role=gameRoles.connect;
+   await Cloud.mutate('juegos','connect4',current=>{
+     const board=Array.isArray(current.board)&&current.board.length===42?[...current.board]:Array(42).fill('');
+     const turn=current.turn||'🔴'; if(turn!==role||current.winner)return null;
+     let idx=-1; for(let row=5;row>=0;row--){const at=row*7+col;if(!board[at]){idx=at;break;}}
+     if(idx<0)return null;
+     board[idx]=role; const winner=connectWinner(board,idx);
+     return {board,turn:winner?turn:(turn==='🔴'?'🟡':'🔴'),winner,updated:Date.now(),lastBy:role};
+   });
+ }
+ $('connectReset')?.addEventListener('click',async()=>{
+   if(!onlineRequired())return;
+   await Cloud.mutate('juegos','connect4',()=>({...defaultConnect(),updated:Date.now()}));
+ });
+
+ // Memorama compartido: el tablero, cartas abiertas, turnos y puntuación viven en Firestore.
+ const memory=$('memoryBoard');
+ const memoryFaces=['💗','🌹','😘','🌙','⭐','🧸','💌','🎶'];
+ const shuffleMemory=()=>[...memoryFaces,...memoryFaces].sort(()=>Math.random()-.5);
+ const defaultMemory=()=>({deck:shuffleMemory(),matched:[],open:[],turn:'1',scores:{'1':0,'2':0},pendingRole:'',flipAt:0,updated:Date.now()});
+ let memoryData=defaultMemory(), memoryFlipTimer=0;
+ function renderMemory(){
+   if(!memory)return;
+   const role=gameRoles.memory; memory.innerHTML='';
+   const deck=Array.isArray(memoryData.deck)&&memoryData.deck.length===16?memoryData.deck:memoryFaces.concat(memoryFaces);
+   const matched=Array.isArray(memoryData.matched)?memoryData.matched:[]; const open=Array.isArray(memoryData.open)?memoryData.open:[];
+   deck.forEach((face,i)=>{
+     const b=document.createElement('button'); b.type='button'; b.className='memory-card'+(matched.includes(i)?' matched':'');
+     b.textContent=matched.includes(i)||open.includes(i)?face:'❔';
+     b.disabled=!role||Cloud.state!=='on'||matched.includes(i)||open.includes(i)||open.length>=2||memoryData.turn!==role;
+     b.addEventListener('click',()=>memoryPick(i)); memory.append(b);
+   });
+   const scores=memoryData.scores||{'1':0,'2':0};
+   $('memoryStatus').textContent=Cloud.state!=='on'?'☁ Conecta Firebase para jugar en línea.':!role?'Elige Jugador 1 o Jugador 2.':matched.length===16?'¡Encontraron todas las parejas! 💖':`Turno ${memoryData.turn} · Parejas: ${matched.length/2}/8 · Marcador J1 ${scores['1']||0} – J2 ${scores['2']||0}`;
+   if(open.length===2&&memoryData.flipAt){
+     clearTimeout(memoryFlipTimer); const stamp=memoryData.flipAt;
+     memoryFlipTimer=setTimeout(()=>Cloud.mutate('juegos','memorama',current=>{
+       if(current.flipAt!==stamp||!Array.isArray(current.open)||current.open.length!==2||Date.now()<stamp)return null;
+       return {...current,open:[],turn:opposite(current.pendingRole||current.turn),pendingRole:'',flipAt:0,updated:Date.now()};
+     }),Math.max(120,stamp-Date.now()+80));
+   }
+   gameRoleButtons();
+ }
+ async function memoryPick(index){
+   if(!onlineRequired()||!gameRoles.memory)return;
+   const role=gameRoles.memory;
+   await Cloud.mutate('juegos','memorama',current=>{
+     const deck=Array.isArray(current.deck)&&current.deck.length===16?current.deck:shuffleMemory();
+     const matched=Array.isArray(current.matched)?current.matched:[]; const open=Array.isArray(current.open)?current.open:[];
+     if((current.turn||'1')!==role||matched.includes(index)||open.includes(index)||open.length>=2)return null;
+     const nextOpen=[...open,index]; const scores={...(current.scores||{'1':0,'2':0})};
+     if(nextOpen.length===1)return {deck,matched,open:nextOpen,turn:role,scores,pendingRole:'',flipAt:0,updated:Date.now()};
+     if(deck[nextOpen[0]]===deck[nextOpen[1]]){
+       const nextMatched=[...matched,...nextOpen]; scores[role]=(scores[role]||0)+1;
+       return {deck,matched:nextMatched,open:[],turn:role,scores,pendingRole:'',flipAt:0,updated:Date.now()};
+     }
+     return {deck,matched,open:nextOpen,turn:role,scores,pendingRole:role,flipAt:Date.now()+1150,updated:Date.now()};
+   });
+ }
+ $('memoryReset')?.addEventListener('click',async()=>{
+   if(!onlineRequired())return;
+   await Cloud.mutate('juegos','memorama',()=>defaultMemory());
+ });
+
+ // Cuestionario: cada participante guarda su respuesta en el mismo documento compartido.
+ const quizQuestions=['¿Cuál sería nuestro viaje ideal juntos?','¿Qué recuerdo nuestro te hace sonreír?','¿Qué comida deberíamos preparar juntos?','¿Qué canción representa nuestra relación?','¿Qué plan sencillo te hace feliz conmigo?','¿Qué lugar te gustaría conocer a mi lado?'];
+ let quizData={questionIndex:0,answers:{}};
+ function renderQuiz(){
+   if(!$('quizQuestion'))return;
+   const idx=Math.max(0,Math.min(quizQuestions.length-1,Number(quizData.questionIndex)||0));
+   $('quizQuestion').textContent=quizQuestions[idx];
+   const a=quizData.answers||{}; const lines=[];
+   if(a['1'])lines.push('Jugador 1: '+a['1']); if(a['2'])lines.push('Jugador 2: '+a['2']);
+   $('quizAnswers').textContent=Cloud.state!=='on'?'Conecta Firebase para compartir las respuestas.':lines.length?lines.join('  ·  '):'Esperando sus respuestas…';
+   if($('quizSave'))$('quizSave').disabled=Cloud.state!=='on'||!gameRoles.quiz;
+   if($('quizNext'))$('quizNext').disabled=Cloud.state!=='on'||!a['1']||!a['2'];
+   gameRoleButtons();
+ }
+ $('quizSave')?.addEventListener('click',async()=>{
+   if(!onlineRequired()||!gameRoles.quiz)return;
+   const answer=$('quizAnswer').value.trim(); if(!answer)return;
+   const role=gameRoles.quiz; $('quizSave').disabled=true;
+   const result=await Cloud.mutate('juegos','quiz',current=>{
+     const answers={...(current.answers||{})}; answers[role]=answer;
+     return {questionIndex:Number(current.questionIndex)||0,answers,updated:Date.now()};
+   });
+   if(result?.applied)$('quizAnswer').value='';
+   renderQuiz();
+ });
+ $('quizNext')?.addEventListener('click',async()=>{
+   if(!onlineRequired())return;
+   await Cloud.mutate('juegos','quiz',current=>{
+     const answers=current.answers||{}; if(!answers['1']||!answers['2'])return null;
+     return {questionIndex:((Number(current.questionIndex)||0)+1)%quizQuestions.length,answers:{},updated:Date.now()};
+   });
+   renderQuiz();
+ });
+
+ // Verdad/reto y ruleta publican el resultado en una sola actividad de sala.
+ const truth=['VERDAD · ¿Qué fue lo primero que te gustó de mí?','VERDAD · ¿Cuál es tu recuerdo favorito de nosotros?','VERDAD · ¿Qué pequeño detalle te hace sentir amado/a?','RETO · Dedica una canción y explica por qué.','RETO · Di tres cosas que admiras de tu pareja.','RETO · Planeen una cita sorpresa de bajo presupuesto.','VERDAD · ¿Qué sueño quieres cumplir conmigo?'];
+ const plans=['🎬 Noche de película','🎮 Una partida juntos','🎵 Escuchar su canción','💌 Escribirse una carta','📸 Ver fotos y recuerdos','🍓 Preparar algo rico','🌙 Una llamada larga'];
+ $('truthNext')?.addEventListener('click',async()=>{
+   if(!onlineRequired())return;
+   const text=truth[Math.floor(Math.random()*truth.length)];
+   await Cloud.mutate('juegos','truth',current=>({text,by:gameRoles.quiz||'Alguien',updated:Date.now()}));
+ });
+ $('rouletteSpin')?.addEventListener('click',async()=>{
+   if(!onlineRequired())return;
+   const text=plans[Math.floor(Math.random()*plans.length)];
+   await Cloud.mutate('juegos','roulette',current=>({text,by:gameRoles.quiz||'Alguien',updated:Date.now()}));
+ });
+
+ // Mascota: estado común en rooms/{room}/extras/petState; cada acción usa transacción.
+ const petDefaults={hunger:78,happy:82,energy:88,name:'Miel',last:Date.now(),lastDecay:Date.now()};
+ let pet={...petDefaults,...load('petState',petDefaults)};
+ function savePetLocal(){try{localStorage.setItem('na.petState',JSON.stringify(pet));}catch(e){}}
+ function renderPet(){
+   if(!$('petCharacter'))return;
+   const low=Math.min(pet.hunger,pet.happy,pet.energy);
+   $('petCharacter').textContent=low<25?'🥺':pet.happy>90?'🥰':'🐻'; $('petName').textContent=pet.name;
+   $('petHunger').textContent=Math.round(pet.hunger)+'%'; $('petHappy').textContent=Math.round(pet.happy)+'%'; $('petEnergy').textContent=Math.round(pet.energy)+'%';
+   $('petHungerBar').style.width=pet.hunger+'%'; $('petHappyBar').style.width=pet.happy+'%'; $('petEnergyBar').style.width=pet.energy+'%';
+   $('petMessage').textContent=pet.hunger<25?'Tengo un poquito de hambre 🍓':pet.energy<25?'¿Podemos descansar un rato? 🌙':pet.happy<30?'Quiero jugar con ustedes 🧸':'¡Me encanta pasar tiempo con ustedes! 💗';
+   $('petSync').textContent=Cloud.state==='on'?'☁️ Mascota sincronizada en tiempo real entre los dos.': '☁️ Conecta Firebase para que ambos cuiden la misma mascota.';
+ }
+ function changePetValue(p,type){
+   if(type==='feed'){p.hunger=Math.min(100,p.hunger+24);p.happy=Math.min(100,p.happy+4);}
+   if(type==='play'){if(p.energy<15)return null;p.happy=Math.min(100,p.happy+18);p.energy=Math.max(0,p.energy-17);p.hunger=Math.max(0,p.hunger-8);}
+   if(type==='rest'){p.energy=Math.min(100,p.energy+30);p.happy=Math.min(100,p.happy+5);}
+   p.last=Date.now(); return p;
+ }
+ async function actPet(type){
+   if(!onlineRequired())return;
+   const result=await Cloud.mutate('extras','petState',current=>{
+     const p={...petDefaults,...(current.value||pet)}; const changed=changePetValue(p,type);
+     if(!changed)return null;
+     return {key:'petState',value:changed,updatedAt:Date.now()};
+   });
+   if(result?.value?.value){pet={...petDefaults,...result.value.value};savePetLocal();renderPet();}
+   else if(result&&result.applied===false)showToast('La mascota necesita descansar antes de volver a jugar.');
+ }
+ $('petFeed')?.addEventListener('click',()=>actPet('feed'));
+ $('petPlay')?.addEventListener('click',()=>actPet('play'));
+ $('petRest')?.addEventListener('click',()=>actPet('rest'));
+ renderPet();
+
+ // Sincronización en vivo de los nuevos minijuegos y de la mascota.
+ Cloud.watch('juegos',docs=>{
+   const c=docs.find(x=>x.id==='connect4');
+   if(c){connectData={...defaultConnect(),...c};renderConnect();}
+   else if(Cloud.state==='on')Cloud.mutate('juegos','connect4',current=>current.board?null:{...defaultConnect(),updated:Date.now()});
+   const m=docs.find(x=>x.id==='memorama');
+   if(m){memoryData={...defaultMemory(),...m};renderMemory();}
+   else if(Cloud.state==='on')Cloud.mutate('juegos','memorama',current=>current.deck?null:defaultMemory());
+   const q=docs.find(x=>x.id==='quiz');
+   if(q){quizData={questionIndex:0,answers:{},...q};renderQuiz();}
+   else if(Cloud.state==='on')Cloud.mutate('juegos','quiz',current=>current.questionIndex!==undefined?null:{questionIndex:0,answers:{},updated:Date.now()});
+   const t=docs.find(x=>x.id==='truth'); if(t&&$('truthCard'))$('truthCard').textContent=t.text||'Presiona para descubrir tu turno ✨';
+   const r=docs.find(x=>x.id==='roulette'); if(r&&$('rouletteResult'))$('rouletteResult').textContent=r.text||'¿Qué hacemos ahora?';
+   const pp=docs.find(x=>x.id==='puzzleProgress');
+   if(pp&&Array.isArray(pp.done)){
+     const merged=pzDone.map((v,i)=>!!v||!!pp.done[i]);
+     const localChanged=merged.some((v,i)=>v!==pzDone[i]);
+     const cloudNeedsMerge=merged.some((v,i)=>v!==!!pp.done[i]);
+     if(localChanged){pzDone=merged;try{localStorage.setItem(PZ_KEY,JSON.stringify(pzDone));}catch(e){};pzLevel=Math.max(0,pzDone.indexOf(false));if(pzDone.every(Boolean))pzLevel=0;updateChips();buildLevel(pzLevel);}
+     if(cloudNeedsMerge) Cloud.mutate('juegos','puzzleProgress',current=>{
+       const remote=Array.isArray(current.done)?current.done:[]; const done=pzDone.map((v,i)=>!!v||!!remote[i]);
+       return done.some((v,i)=>v!==!!remote[i])?{done,updated:Date.now()}:null;
+     });
+   } else if(Cloud.state==='on') Cloud.mutate('juegos','puzzleProgress',current=>current.done?null:{done:pzDone,updated:Date.now()});
+   const pending=[];
+   ['hang','tic','connect','memory','quiz'].forEach(game=>{const role=gameRoles[game];if(role)pending.push((async()=>{const ok=await claimGameRole(game,role);if(!ok){gameRoles[game]='';try{localStorage.removeItem('na.game.'+game);}catch(e){};gameRoleButtons();renderHang();renderTic();window.__renderOnlineExtras?.();showToast('Uno de los roles guardados ya lo ocupa el otro dispositivo. Elige otro jugador.');}})());});
+   Promise.allSettled(pending);
+   renderConnect();renderMemory();renderQuiz();
+ });
+ Cloud.watch('extras',docs=>{
+   const d=docs.find(x=>x.key==='petState');
+   if(d&&d.value){pet={...petDefaults,...d.value};savePetLocal();renderPet();}
+   else if(Cloud.state==='on')Cloud.mutate('extras','petState',current=>current.value?null:{key:'petState',value:pet,updatedAt:Date.now()});
+ });
+ // Actualiza las tarjetas al cambiar el papel local de cada participante.
+ window.__renderOnlineExtras=()=>{renderConnect();renderMemory();renderQuiz();gameRoleButtons();};
+ renderConnect();renderMemory();renderQuiz();gameRoleButtons();
+
+ // Carruseles con navegación, indicadores, deslizamiento táctil y avance automático.
+ function refreshCarousel(trackId) {
+   const track = $(trackId); if (!track) return;
+   const shell = track.closest('.carousel-shell'); if (!shell) return;
+   const slides = Array.from(track.children);
+   const empty = slides.length === 0 || slides.every(el => el.classList.contains('gallery-empty') || el.classList.contains('photo-empty'));
+   shell.classList.toggle('is-empty', empty);
+   const key = trackId;
+   const states = window.__nuestroAmorCarousels || (window.__nuestroAmorCarousels = {});
+   let state = states[key];
+   if (!state) {
+     state = states[key] = { index: 0, count: 0, timer: null, raf: 0 };
+     const prev = shell.querySelector('[data-direction="prev"]');
+     const next = shell.querySelector('[data-direction="next"]');
+     const move = delta => {
+       const current = Array.from(track.children);
+       if (!current.length || current[0].classList.contains('gallery-empty') || current[0].classList.contains('photo-empty')) return;
+       const idx = Math.max(0, Math.min(current.length - 1, state.index + delta));
+       const slide = current[idx];
+       track.scrollTo({ left: Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2), behavior: 'smooth' });
+     };
+     prev?.addEventListener('click', () => move(-1));
+     next?.addEventListener('click', () => move(1));
+     track.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } });
+     track.addEventListener('scroll', () => {
+       if (state.raf) cancelAnimationFrame(state.raf);
+       state.raf = requestAnimationFrame(() => update());
+     }, { passive: true });
+     shell.addEventListener('mouseenter', () => { state.paused = true; });
+     shell.addEventListener('mouseleave', () => { state.paused = false; });
+     shell.addEventListener('focusin', () => { state.focused = true; });
+     shell.addEventListener('focusout', () => { state.focused = false; });
+     state.timer = setInterval(() => {
+       const rect = shell.getBoundingClientRect();
+       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       if (!state.paused && !state.focused && !document.hidden && visible && !reduced && state.count > 1) move(state.index >= state.count - 1 ? -state.index : 1);
+     }, 5200);
+   }
+   function update() {
+     const items = Array.from(track.children);
+     const count = items.length && !items[0].classList.contains('gallery-empty') && !items[0].classList.contains('photo-empty') ? items.length : 0;
+     state.count = count;
+     if (count) {
+       const center = track.scrollLeft + track.clientWidth / 2;
+       let nearest = 0, best = Infinity;
+       items.forEach((el, i) => { const c = el.offsetLeft + el.offsetWidth / 2; const d = Math.abs(c - center); if (d < best) { best = d; nearest = i; } });
+       state.index = nearest;
+     } else state.index = 0;
+     items.forEach((el, i) => el.classList.toggle('is-active', count > 0 && i === state.index));
+     const dots = shell.querySelector('.carousel-dots');
+     const countEl = shell.querySelector('.carousel-count');
+     if (dots && (dots.children.length !== count || state.lastCount !== count)) {
+       dots.textContent = '';
+       for (let i = 0; i < count; i++) {
+         const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'carousel-dot';
+         dot.setAttribute('aria-label', 'Ver elemento ' + (i + 1));
+         dot.addEventListener('click', () => {
+           const el = track.children[i];
+           track.scrollTo({ left: Math.max(0, el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2), behavior: 'smooth' });
+         });
+         dots.appendChild(dot);
+       }
+       state.lastCount = count;
+     }
+     if (dots) Array.from(dots.children).forEach((dot, i) => { dot.classList.toggle('active', i === state.index); dot.setAttribute('aria-current', i === state.index ? 'true' : 'false'); });
+     if (countEl) countEl.textContent = count ? (state.index + 1) + ' / ' + count : '0 / 0';
+   }
+   update();
+ }
+
+})();
+
+</script>
 </body>
 </html>
