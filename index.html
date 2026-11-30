@@ -2299,17 +2299,38 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
         c.load = async () => {
             let list = null;
             if (c.big) {
-                list = await idbAll(name);
-                if (list === null) list = loadJSON(lsKey);
+                // IndexedDB puede existir pero estar vacío después de una actualización.
+                // En ese caso también recuperamos el respaldo antiguo de localStorage;
+                // no lo descartamos solo porque getAll() haya devuelto [].
+                const indexed = await idbAll(name);
+                const legacy = loadJSON(lsKey);
+                if (indexed === null) {
+                    list = Array.isArray(legacy) ? legacy : [];
+                } else if (Array.isArray(indexed) && Array.isArray(legacy)) {
+                    const merged = new Map();
+                    indexed.forEach((it) => merged.set(String(it.id), it));
+                    legacy.forEach((it) => {
+                        const key = String(it.id);
+                        if (!merged.has(key)) merged.set(key, it);
+                    });
+                    list = [...merged.values()];
+                } else {
+                    list = Array.isArray(indexed) ? indexed : (Array.isArray(legacy) ? legacy : []);
+                }
                 if (Array.isArray(list)) {
                     for (const it of list) {
                         if (typeof it.id !== 'string') {     // ids antiguos (números)
                             const old = it.id;
                             it.id = (opts.prefix || '') + String(old);
                             if (!it.t) it.t = Number(old) || Date.now();
-                            await idbRun(name, (s) => { s.delete(old); s.put(it); });
                         }
                         if (!it.t) it.t = Number(String(it.id).replace(/\D/g, '')) || 0;
+                        // Compatibilidad con respaldos de dibujos de versiones anteriores.
+                        if (!it.img) it.img = it.image || it.imagen || it.dataUrl || it.data || it.src || it.url || '';
+                        if (!it.titulo) it.titulo = it.title || it.nombre || 'Dibujo guardado';
+                        if (!it.fecha) it.fecha = it.date || '';
+                        // Rehidrata el respaldo recuperado en IndexedDB sin borrar otros dibujos.
+                        if (it.img) await idbRun(name, (store) => store.put(it));
                     }
                 }
             } else {
@@ -2366,7 +2387,17 @@ body.night-mode .glass,body.night-mode .game-card,body.night-mode .pet-stage{box
 
         // Llega la lista de la nube
         c.applyRemote = async (list) => {
-            list.forEach((x) => { x.id = String(x.id); });
+            list = (Array.isArray(list) ? list : []).map((x) => {
+                const item = Object.assign({}, x);
+                item.id = String(item.id ?? item.drawingId ?? item.uid ?? '');
+                if (c.name === 'dibujos') {
+                    if (!item.img) item.img = item.image || item.imagen || item.dataUrl || item.data || item.src || item.url || '';
+                    if (!item.titulo) item.titulo = item.title || item.nombre || 'Dibujo guardado';
+                    if (!item.fecha) item.fecha = item.date || '';
+                    if (!item.t) item.t = Number(String(item.id).replace(/\D/g, '')) || Date.now();
+                }
+                return item;
+            }).filter((x) => x.id && (c.name !== 'dibujos' || x.img));
             if (c.first) {
                 c.first = false;
                 if (list.length === 0) { c.items.forEach((x) => Cloud.put(name, x)); return; }   // nube vacía: se sube lo de este dispositivo
